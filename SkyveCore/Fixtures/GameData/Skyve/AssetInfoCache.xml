@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetInfoCache>
+  <Assets>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1330000000/Sample Asset 032.crp</Path>
+      <FullName>1330000000.Sample Asset 032</FullName>
+      <Name>Sample Asset 032</Name>
+      <Description>Sample Asset 032</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1330000000/Sample Asset 033.crp</Path>
+      <FullName>1330000000.Sample Asset 033</FullName>
+      <Name>Sample Asset 033</Name>
+      <Description>Sample Asset 033</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1330000000/Sample Asset 034.crp</Path>
+      <FullName>1330000000.Sample Asset 034</FullName>
+      <Name>Sample Asset 034</Name>
+      <Description>Sample Asset 034</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1330000000/Sample Asset 035.crp</Path>
+      <FullName>1330000000.Sample Asset 035</FullName>
+      <Name>Sample Asset 035</Name>
+      <Description>Sample Asset 035</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1330000000/Sample Asset 036.crp</Path>
+      <FullName>1330000000.Sample Asset 036</FullName>
+      <Name>Sample Asset 036</Name>
+      <Description>Sample Asset 036</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3520000000/sample asset 018.crp</Path>
+      <FullName>3520000000.sample asset 018</FullName>
+      <Name>sample asset 018</Name>
+      <Description>w2w modern townhouse, rowhouse, condo, duplex, decorated</Description>
+      <Tags>
+        <string>Building</string>
+        <string>Residential</string>
+        <string>Residential Low</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3520000000/sample asset 019.crp</Path>
+      <FullName>3520000000.sample asset 019</FullName>
+      <Name>sample asset 019</Name>
+      <Description>w2w modern townhouse, rowhouse, condo, duplex, decorated</Description>
+      <Tags>
+        <string>Building</string>
+        <string>Residential</string>
+        <string>Residential Low</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3520000000/sample asset 020.crp</Path>
+      <FullName>3520000000.sample asset 020</FullName>
+      <Name>sample asset 020</Name>
+      <Description>w2w modern townhouse, rowhouse, condo, duplex, decorated</Description>
+      <Tags>
+        <string>Building</string>
+        <string>Residential</string>
+        <string>Residential Low</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3520000000/sample asset 021.crp</Path>
+      <FullName>3520000000.sample asset 021</FullName>
+      <Name>sample asset 021</Name>
+      <Description>w2w modern townhouse, rowhouse, condo, duplex, decorated</Description>
+      <Tags>
+        <string>Building</string>
+        <string>Residential</string>
+        <string>Residential Low</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 001.crp</Path>
+      <FullName>2102000000.Sample Asset 001</FullName>
+      <Name>Sample Asset 001</Name>
+      <Description>Sample Asset 001</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 002.crp</Path>
+      <FullName>2102000000.Sample Asset 002</FullName>
+      <Name>Sample Asset 002</Name>
+      <Description>Sample Asset 002</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 003.crp</Path>
+      <FullName>2102000000.Sample Asset 003</FullName>
+      <Name>Sample Asset 003</Name>
+      <Description>Sample Asset 003</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 004.crp</Path>
+      <FullName>2102000000.Sample Asset 004</FullName>
+      <Name>Sample Asset 004</Name>
+      <Description>Sample Asset 004</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 005.crp</Path>
+      <FullName>2102000000.Sample Asset 005</FullName>
+      <Name>Sample Asset 005</Name>
+      <Description>Sample Asset 005</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 006.crp</Path>
+      <FullName>2102000000.Sample Asset 006</FullName>
+      <Name>Sample Asset 006</Name>
+      <Description>Sample Asset 006</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 007.crp</Path>
+      <FullName>2102000000.Sample Asset 007</FullName>
+      <Name>Sample Asset 007</Name>
+      <Description>Sample Asset 007</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 008.crp</Path>
+      <FullName>2102000000.Sample Asset 008</FullName>
+      <Name>Sample Asset 008</Name>
+      <Description>Sample Asset 008</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 009.crp</Path>
+      <FullName>2102000000.Sample Asset 009</FullName>
+      <Name>Sample Asset 009</Name>
+      <Description>Sample Asset 009</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 010.crp</Path>
+      <FullName>2102000000.Sample Asset 010</FullName>
+      <Name>Sample Asset 010</Name>
+      <Description>Sample Asset 010</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 011.crp</Path>
+      <FullName>2102000000.Sample Asset 011</FullName>
+      <Name>Sample Asset 011</Name>
+      <Description>Sample Asset 011</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 012.crp</Path>
+      <FullName>2102000000.Sample Asset 012</FullName>
+      <Name>Sample Asset 012</Name>
+      <Description>Sample Asset 012</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2102000000/Sample Asset 013.crp</Path>
+      <FullName>2102000000.Sample Asset 013</FullName>
+      <Name>Sample Asset 013</Name>
+      <Description>Sample Asset 013</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+  </Assets>
+</AssetInfoCache>

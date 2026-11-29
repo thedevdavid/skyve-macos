@@ -1,0 +1,152 @@
+"AppWorkshop"
+{
+	"appid"		"255710"
+	"SizeOnDisk"		"14677138755"
+	"NeedsUpdate"		"0"
+	"NeedsDownload"		"0"
+	"TimeLastUpdated"		"1795663753"
+	"TimeLastFullCheck"		"1795667280"
+	"TimeLastAppRan"		"1795669770"
+	"LastBuildID"		"25432556"
+	"WorkshopItemsInstalled"
+	{
+		"841000000"
+		{
+			"size"		"905533"
+			"timeupdated"		"1607215024"
+			"manifest"		"1000000000000000002"
+		}
+		"1330000000"
+		{
+			"size"		"1304180"
+			"timeupdated"		"1526824295"
+			"manifest"		"1000000000000000003"
+		}
+		"2040656402"
+		{
+			"size"		"3924948"
+			"timeupdated"		"1670924686"
+			"manifest"		"1000000000000000004"
+		}
+		"2041457644"
+		{
+			"size"		"538197"
+			"timeupdated"		"1669317362"
+			"manifest"		"1000000000000000005"
+		}
+		"2060000000"
+		{
+			"size"		"145408"
+			"timeupdated"		"1595164167"
+			"manifest"		"1000000000000000006"
+		}
+		"2102000000"
+		{
+			"size"		"13020600"
+			"timeupdated"		"1598613690"
+			"manifest"		"1000000000000000007"
+		}
+		"2810000000"
+		{
+			"size"		"1762620"
+			"timeupdated"		"1795571021"
+			"manifest"		"1000000000000000008"
+		}
+		"2881031511"
+		{
+			"size"		"11368013"
+			"timeupdated"		"1774436924"
+			"manifest"		"1000000000000000009"
+		}
+		"3520000000"
+		{
+			"size"		"8662075"
+			"timeupdated"		"1758242053"
+			"manifest"		"1000000000000000010"
+		}
+	}
+	"WorkshopItemDetails"
+	{
+		"841000000"
+		{
+			"manifest"		"1000000000000000002"
+			"timeupdated"		"1607215024"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1607215024"
+			"latest_manifest"		"1000000000000000002"
+		}
+		"1330000000"
+		{
+			"manifest"		"1000000000000000003"
+			"timeupdated"		"1526824295"
+			"timetouched"		"1795669802"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1526824295"
+			"latest_manifest"		"1000000000000000003"
+		}
+		"2040656402"
+		{
+			"manifest"		"1000000000000000004"
+			"timeupdated"		"1670924686"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1670924686"
+			"latest_manifest"		"1000000000000000004"
+		}
+		"2041457644"
+		{
+			"manifest"		"1000000000000000005"
+			"timeupdated"		"1669317362"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1669317362"
+			"latest_manifest"		"1000000000000000005"
+		}
+		"2060000000"
+		{
+			"manifest"		"1000000000000000006"
+			"timeupdated"		"1595164167"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1595164167"
+			"latest_manifest"		"1000000000000000006"
+		}
+		"2102000000"
+		{
+			"manifest"		"1000000000000000007"
+			"timeupdated"		"1598613690"
+			"timetouched"		"1795669800"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1598613690"
+			"latest_manifest"		"1000000000000000007"
+		}
+		"2810000000"
+		{
+			"manifest"		"1000000000000000008"
+			"timeupdated"		"1795571021"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1795571021"
+			"latest_manifest"		"1000000000000000008"
+		}
+		"2881031511"
+		{
+			"manifest"		"1000000000000000009"
+			"timeupdated"		"1774436924"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1774436924"
+			"latest_manifest"		"1000000000000000009"
+		}
+		"3520000000"
+		{
+			"manifest"		"1000000000000000010"
+			"timeupdated"		"1758242053"
+			"timetouched"		"1795669793"
+			"subscribedby"		"10000000"
+			"latest_timeupdated"		"1758242053"
+			"latest_manifest"		"1000000000000000010"
+		}
+	}
+}

@@ -1,0 +1,1205 @@
+[
+  {
+    "Id": 4771370,
+    "Name": "Cities: Skylines - Content Creator Pack: Holiday Getaways",
+    "Description": "Sample description of DLC 4771370.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$5.99",
+    "OriginalPrice": "",
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:46.792438-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4771370/header.jpg",
+    "Creators": [
+      "Creator 01"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 4771380,
+    "Name": "Cities: Skylines - Content Creator Pack: Mansions & Manors",
+    "Description": "Sample description of DLC 4771380.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$5.99",
+    "OriginalPrice": "",
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:47.017433-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4771380/header.jpg",
+    "Creators": [
+      "Creator 02"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 4771390,
+    "Name": "Cities: Skylines - Blueprint Beats",
+    "Description": "Sample description of DLC 4771390.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.99",
+    "OriginalPrice": "",
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:47.225839-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4771390/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 4031130,
+    "Name": "Cities: Skylines - Race Day",
+    "Description": "Sample description of DLC 4031130.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$10.39",
+    "OriginalPrice": "$12.99",
+    "Discount": 20.0,
+    "Timestamp": "2026-11-24T11:50:47.319371-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4031130/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 4031140,
+    "Name": "Cities: Skylines - Content Creator Pack: Renewed History",
+    "Description": "Sample description of DLC 4031140.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.79",
+    "OriginalPrice": "$5.99",
+    "Discount": 20.0,
+    "Timestamp": "2026-11-24T11:50:47.517001-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4031140/header.jpg",
+    "Creators": [
+      "Creator 03"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 4031150,
+    "Name": "Cities: Skylines - Content Creator Pack: Iconic Brutalism",
+    "Description": "Sample description of DLC 4031150.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.79",
+    "OriginalPrice": "$5.99",
+    "Discount": 20.0,
+    "Timestamp": "2026-11-24T11:50:47.705983-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4031150/header.jpg",
+    "Creators": [
+      "Creator 04"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 4031160,
+    "Name": "Cities: Skylines - 8 Gear Radio",
+    "Description": "Sample description of DLC 4031160.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.19",
+    "OriginalPrice": "$3.99",
+    "Discount": 20.0,
+    "Timestamp": "2026-11-24T11:50:48.089836-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/4031160/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 3731500,
+    "Name": "Cities: Skylines - Content Creator Pack: Shops of Shibuya",
+    "Description": "Sample description of DLC 3731500.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.262438-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/3731500/header.jpg",
+    "Creators": [
+      "Creator 05"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 3731510,
+    "Name": "Cities: Skylines - Content Creator Pack: Map Pack 4",
+    "Description": "Sample description of DLC 3731510.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.358243-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/3731510/header.jpg",
+    "Creators": [
+      "Creator 06"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 3731530,
+    "Name": "Cities: Skylines - Harumi Nights FM",
+    "Description": "Sample description of DLC 3731530.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$2.79",
+    "OriginalPrice": "$3.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.469879-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/3731530/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2955910,
+    "Name": "Cities: Skylines - Content Creator Pack: Emerging Downtown",
+    "Description": "Sample description of DLC 2955910.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.566914-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955910/header.jpg",
+    "Creators": [
+      "Creator 07"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2955900,
+    "Name": "Cities: Skylines - Content Creator Pack: Countryside",
+    "Description": "Sample description of DLC 2955900.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.689633-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955900/header.jpg",
+    "Creators": [
+      "Creator 08"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2955920,
+    "Name": "Cities: Skylines - Harvest Harmony",
+    "Description": "Sample description of DLC 2955920.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:48.800196-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955920/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2955870,
+    "Name": "Cities: Skylines - Content Creator Pack: Mountain Village",
+    "Description": "Sample description of DLC 2955870.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:48.921432-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955870/header.jpg",
+    "Creators": [
+      "Creator 01"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2955880,
+    "Name": "Cities: Skylines - Content Creator Pack: Map Pack 3",
+    "Description": "Sample description of DLC 2955880.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:49.149432-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955880/header.jpg",
+    "Creators": [
+      "Creator 09"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2955890,
+    "Name": "Cities: Skylines - Alpine Tunes Radio",
+    "Description": "Sample description of DLC 2955890.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:49.263445-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2955890/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2934300,
+    "Name": "Cities: Skylines - Expansion Subscription",
+    "Description": "Sample description of DLC 2934300.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.99",
+    "OriginalPrice": "",
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:49.371239-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2934300/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2342310,
+    "Name": "Cities: Skylines - Hotels & Retreats",
+    "Description": "Sample description of DLC 2342310.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.99",
+    "OriginalPrice": "$7.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:49.481827-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2342310/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2313320,
+    "Name": "Cities: Skylines - Content Creator Pack: Brooklyn & Queens",
+    "Description": "Sample description of DLC 2313320.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:49.587039-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2313320/header.jpg",
+    "Creators": [
+      "Creator 11"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2313322,
+    "Name": "Cities: Skylines - Content Creator Pack: Industrial Evolution",
+    "Description": "Sample description of DLC 2313322.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:49.701363-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2313322/header.jpg",
+    "Creators": [
+      "Creator 12"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2313321,
+    "Name": "Cities: Skylines - Content Creator Pack: Railroads of Japan",
+    "Description": "Sample description of DLC 2313321.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:49.910824-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2313321/header.jpg",
+    "Creators": [
+      "Creator 13"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2313323,
+    "Name": "Cities: Skylines - 90's Pop Radio",
+    "Description": "Sample description of DLC 2313323.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:50.003467-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2313323/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2313324,
+    "Name": "Cities: Skylines - Piano Tunes Radio",
+    "Description": "Sample description of DLC 2313324.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:50.201384-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2313324/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2148900,
+    "Name": "Cities: Skylines - Content Creator Pack: Africa in Miniature",
+    "Description": "Sample description of DLC 2148900.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:50.30957-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2148900/header.jpg",
+    "Creators": [
+      "Creator 14"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2224691,
+    "Name": "Cities: Skylines - Content Creator Pack: Shopping Malls",
+    "Description": "Sample description of DLC 2224691.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:50.426013-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2224691/header.jpg",
+    "Creators": [
+      "Creator 15"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2224690,
+    "Name": "Cities: Skylines - Content Creator Pack: Sports Venues",
+    "Description": "Sample description of DLC 2224690.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:50.600148-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2224690/header.jpg",
+    "Creators": [
+      "Creator 16"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2148902,
+    "Name": "Cities: Skylines - JADIA Radio",
+    "Description": "Sample description of DLC 2148902.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:50.796333-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2148902/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2225940,
+    "Name": "Cities: Skylines - 80's Movies Tunes",
+    "Description": "Sample description of DLC 2225940.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:50.899769-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2225940/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2225941,
+    "Name": "Cities: Skylines - Pop-Punk Radio",
+    "Description": "Sample description of DLC 2225941.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:51.116176-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2225941/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2148901,
+    "Name": "Cities: Skylines - Financial Districts",
+    "Description": "Sample description of DLC 2148901.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.99",
+    "OriginalPrice": "$7.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:51.237889-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2148901/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2148903,
+    "Name": "Cities: Skylines - Content Creator Pack: Map Pack 2",
+    "Description": "Sample description of DLC 2148903.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:51.636007-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2148903/header.jpg",
+    "Creators": [
+      "Creator 17"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2148904,
+    "Name": "Cities: Skylines - African Vibes",
+    "Description": "Sample description of DLC 2148904.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:51.8736-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2148904/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2144480,
+    "Name": "Cities: Skylines - Content Creator Pack: Heart of Korea",
+    "Description": "Sample description of DLC 2144480.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:52.097188-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2144480/header.jpg",
+    "Creators": [
+      "Creator 18"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2144481,
+    "Name": "Cities: Skylines - Content Creator Pack: Skyscrapers",
+    "Description": "Sample description of DLC 2144481.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:52.375689-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2144481/header.jpg",
+    "Creators": [
+      "Creator 02"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 2144482,
+    "Name": "Cities: Skylines - K-pop Station",
+    "Description": "Sample description of DLC 2144482.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:52.620828-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2144482/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2144483,
+    "Name": "Cities: Skylines - 80's Downtown Beat",
+    "Description": "Sample description of DLC 2144483.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:52.788693-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2144483/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 2008400,
+    "Name": "Cities: Skylines - Plazas & Promenades",
+    "Description": "Sample description of DLC 2008400.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:52.970887-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/2008400/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1992290,
+    "Name": "Cities: Skylines - Content Creator Pack: Mid-Century Modern",
+    "Description": "Sample description of DLC 1992290.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:53.080086-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1992290/header.jpg",
+    "Creators": [
+      "Creator 19"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1992291,
+    "Name": "Cities: Skylines - Content Creator Pack: Seaside Resorts",
+    "Description": "Sample description of DLC 1992291.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$4.19",
+    "OriginalPrice": "$5.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:53.192559-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1992291/header.jpg",
+    "Creators": [
+      "Creator 20"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1992293,
+    "Name": "Cities: Skylines - Paradise Radio",
+    "Description": "Sample description of DLC 1992293.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:53.278768-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1992293/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1992292,
+    "Name": "Cities: Skylines - Shoreline Radio",
+    "Description": "Sample description of DLC 1992292.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:53.525265-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1992292/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1726380,
+    "Name": "Cities: Skylines - Airports",
+    "Description": "Sample description of DLC 1726380.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$6.49",
+    "OriginalPrice": "$12.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:53.757737-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1726380/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1726382,
+    "Name": "Cities: Skylines - Content Creator Pack: Map Pack",
+    "Description": "Sample description of DLC 1726382.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:53.992509-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1726382/header.jpg",
+    "Creators": [
+      "Creator 21"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1726381,
+    "Name": "Cities: Skylines - Content Creator Pack: Vehicles of the World",
+    "Description": "Sample description of DLC 1726381.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:54.115283-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1726381/header.jpg",
+    "Creators": [
+      "Creator 22"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1726384,
+    "Name": "Cities: Skylines - Calm The Mind Radio",
+    "Description": "Sample description of DLC 1726384.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:54.310598-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1726384/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1726383,
+    "Name": "Cities: Skylines - On Air Radio",
+    "Description": "Sample description of DLC 1726383.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:54.411584-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1726383/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1531471,
+    "Name": "Cities: Skylines - Content Creator Pack: Bridges & Piers",
+    "Description": "Sample description of DLC 1531471.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:54.551932-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1531471/header.jpg",
+    "Creators": [
+      "Creator 23",
+      "Creator 19"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1531470,
+    "Name": "Cities: Skylines - Content Creator Pack: Train Stations",
+    "Description": "Sample description of DLC 1531470.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:54.689873-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1531470/header.jpg",
+    "Creators": [
+      "Creator 16"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1531473,
+    "Name": "Cities: Skylines - Sunny Breeze Radio",
+    "Description": "Sample description of DLC 1531473.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:54.926181-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1531473/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1531472,
+    "Name": "Cities: Skylines - Rail Hawk Radio",
+    "Description": "Sample description of DLC 1531472.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:55.042181-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1531472/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1146930,
+    "Name": "Cities: Skylines - Sunset Harbor",
+    "Description": "Sample description of DLC 1146930.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:55.270143-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1146930/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1148022,
+    "Name": "Cities: Skylines - Content Creator Pack: Modern Japan",
+    "Description": "Sample description of DLC 1148022.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:55.475675-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1148022/header.jpg",
+    "Creators": [
+      "Creator 13"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1196100,
+    "Name": "Cities: Skylines - Coast to Coast Radio",
+    "Description": "Sample description of DLC 1196100.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:55.70271-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1196100/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1148020,
+    "Name": "Cities: Skylines - Content Creator Pack: Modern City Center",
+    "Description": "Sample description of DLC 1148020.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:55.794219-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1148020/header.jpg",
+    "Creators": [
+      "Creator 24"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1148021,
+    "Name": "Cities: Skylines - Downtown Radio",
+    "Description": "Sample description of DLC 1148021.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:55.925798-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1148021/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 944071,
+    "Name": "Cities: Skylines - Campus",
+    "Description": "Sample description of DLC 944071.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$6.49",
+    "OriginalPrice": "$12.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.038894-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/944071/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1059820,
+    "Name": "Cities: Skylines - Content Creator Pack: University City",
+    "Description": "Sample description of DLC 1059820.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:56.230352-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1059820/header.jpg",
+    "Creators": [
+      "Creator 25"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 1065491,
+    "Name": "Cities: Skylines - Campus Radio",
+    "Description": "Sample description of DLC 1065491.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.320985-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1065491/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 1065490,
+    "Name": "Cities: Skylines - Deep Focus Radio",
+    "Description": "Sample description of DLC 1065490.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.424766-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/1065490/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 715194,
+    "Name": "Cities: Skylines - Industries",
+    "Description": "Sample description of DLC 715194.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.521237-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/715194/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 944070,
+    "Name": "Cities: Skylines - Synthetic Dawn Radio",
+    "Description": "Sample description of DLC 944070.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.651599-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/944070/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 715191,
+    "Name": "Cities: Skylines - Parklife",
+    "Description": "Sample description of DLC 715191.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.749922-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/715191/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 614580,
+    "Name": "Cities: Skylines - Green Cities",
+    "Description": "Sample description of DLC 614580.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$6.49",
+    "OriginalPrice": "$12.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.851446-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/614580/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 547502,
+    "Name": "Cities: Skylines - Mass Transit",
+    "Description": "Sample description of DLC 547502.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$6.49",
+    "OriginalPrice": "$12.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:56.988426-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/547502/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 515191,
+    "Name": "Cities: Skylines - Natural Disasters",
+    "Description": "Sample description of DLC 515191.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:57.232097-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/515191/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 420610,
+    "Name": "Cities: Skylines - Snowfall",
+    "Description": "Sample description of DLC 420610.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$6.49",
+    "OriginalPrice": "$12.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:57.377659-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/420610/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 369150,
+    "Name": "Cities: Skylines - After Dark",
+    "Description": "Sample description of DLC 369150.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$7.49",
+    "OriginalPrice": "$14.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:57.540975-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/369150/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 715190,
+    "Name": "Cities: Skylines - Content Creator Pack: European Suburbia",
+    "Description": "Sample description of DLC 715190.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:57.649264-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/715190/header.jpg",
+    "Creators": [
+      "Creator 26"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 547500,
+    "Name": "Cities: Skylines - Content Creator Pack: High-Tech Buildings",
+    "Description": "Sample description of DLC 547500.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:57.784026-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/547500/header.jpg",
+    "Creators": [
+      "Creator 27"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 515190,
+    "Name": "Cities: Skylines - Content Creator Pack: Art Deco",
+    "Description": "Sample description of DLC 515190.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$4.99",
+    "Discount": 30.0,
+    "Timestamp": "2026-11-24T11:50:57.9066-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/515190/header.jpg",
+    "Creators": [
+      "Creator 28"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 815380,
+    "Name": "Cities: Skylines - Country Road Radio",
+    "Description": "Sample description of DLC 815380.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:57.996606-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/815380/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 715193,
+    "Name": "Cities: Skylines - All That Jazz",
+    "Description": "Sample description of DLC 715193.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:58.194347-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/715193/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 614581,
+    "Name": "Cities: Skylines - Concerts",
+    "Description": "Sample description of DLC 614581.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$3.49",
+    "OriginalPrice": "$6.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:58.391844-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/614581/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 614582,
+    "Name": "Cities: Skylines - Rock City Radio",
+    "Description": "Sample description of DLC 614582.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:58.58587-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/614582/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 547501,
+    "Name": "Cities: Skylines - Relaxation Station",
+    "Description": "Sample description of DLC 547501.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$1.99",
+    "OriginalPrice": "$3.99",
+    "Discount": 50.0,
+    "Timestamp": "2026-11-24T11:50:58.719696-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/547501/header.jpg",
+    "Creators": [],
+    "IsFree": false
+  },
+  {
+    "Id": 346791,
+    "Name": "Cities: Skylines - Deluxe Edition Upgrade Pack",
+    "Description": "Sample description of DLC 346791.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": "$5.99",
+    "OriginalPrice": "$9.99",
+    "Discount": 40.0,
+    "Timestamp": "2026-11-24T11:50:58.97518-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/346791/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": false
+  },
+  {
+    "Id": 715192,
+    "Name": "Cities: Skylines - Carols, Candles and Candy",
+    "Description": "Sample description of DLC 715192.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": null,
+    "OriginalPrice": null,
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:59.175853-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/715192/header.jpg",
+    "Creators": [],
+    "IsFree": true
+  },
+  {
+    "Id": 456200,
+    "Name": "Cities: Skylines - Match Day",
+    "Description": "Sample description of DLC 456200.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": null,
+    "OriginalPrice": null,
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:59.316876-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/456200/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": true
+  },
+  {
+    "Id": 563850,
+    "Name": "Cities: Skylines - Pearls From the East",
+    "Description": "Sample description of DLC 563850.",
+    "ExpectedRelease": "",
+    "ReleaseDate": "0001-01-01T00:00:00",
+    "Price": null,
+    "OriginalPrice": null,
+    "Discount": 0.0,
+    "Timestamp": "2026-11-24T11:50:59.468668-07:00",
+    "ThumbnailUrl": "https://example.com/dlc/563850/header.jpg",
+    "Creators": [
+      "Creator 10"
+    ],
+    "IsFree": true
+  }
+]

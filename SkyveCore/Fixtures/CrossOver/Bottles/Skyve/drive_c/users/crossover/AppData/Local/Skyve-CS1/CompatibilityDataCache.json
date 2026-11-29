@@ -1,0 +1,724 @@
+{
+  "Packages": [
+    {
+      "SteamId": 2360000000,
+      "Name": "Harmony (old sample)",
+      "FileName": "",
+      "AuthorId": 76561190000000001,
+      "Note": "Sample note 01.",
+      "ReviewDate": "2021-03-15T19:54:00",
+      "Stability": 4,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": null,
+      "Statuses": [
+        {
+          "Type": 6,
+          "Action": 6,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 90,
+          "IntType": 6,
+          "LocaleKey": "Status_DependencyMod"
+        },
+        {
+          "Type": 1,
+          "Action": 6,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 90,
+          "IntType": 1,
+          "LocaleKey": "Status_Deprecated"
+        }
+      ],
+      "Interactions": [
+        {
+          "Type": 3,
+          "Action": 3,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 30,
+          "IntType": 3,
+          "LocaleKey": "Interaction_SameFunctionality"
+        },
+        {
+          "Type": 3,
+          "Action": 3,
+          "Packages": [
+            2350000000
+          ],
+          "Note": "",
+          "Notification": 30,
+          "IntType": 3,
+          "LocaleKey": "Interaction_SameFunctionality"
+        },
+        {
+          "Type": 4,
+          "Action": 3,
+          "Packages": [
+            1320000000
+          ],
+          "Note": "Sample note 02.",
+          "Notification": 60,
+          "IntType": 4,
+          "LocaleKey": "Interaction_IncompatibleWith"
+        },
+        {
+          "Type": 4,
+          "Action": 3,
+          "Packages": [
+            1310000000
+          ],
+          "Note": "Sample note 02.",
+          "Notification": 60,
+          "IntType": 4,
+          "LocaleKey": "Interaction_IncompatibleWith"
+        }
+      ]
+    },
+    {
+      "SteamId": 2040656402,
+      "Name": "Harmony 2.2.2-0 (Mod Dependency)",
+      "FileName": "CitiesHarmony.dll",
+      "AuthorId": 76561190000000002,
+      "Note": "",
+      "ReviewDate": "2026-03-27T12:33:51.387",
+      "Stability": 6,
+      "Usage": 31,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/01",
+          "Title": ""
+        }
+      ],
+      "Statuses": [
+        {
+          "Type": 6,
+          "Action": 0,
+          "Packages": [],
+          "Note": "",
+          "Notification": 0,
+          "IntType": 6,
+          "LocaleKey": "Status_DependencyMod"
+        }
+      ],
+      "Interactions": null
+    },
+    {
+      "SteamId": 2041457644,
+      "Name": "Patch Loader Mod",
+      "FileName": "PatchLoaderMod.dll",
+      "AuthorId": 76561190000000003,
+      "Note": "",
+      "ReviewDate": "2026-03-17T16:06:32.34",
+      "Stability": 6,
+      "Usage": 31,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/02",
+          "Title": ""
+        }
+      ],
+      "Statuses": [
+        {
+          "Type": 6,
+          "Action": 0,
+          "Packages": [],
+          "Note": "Sample note 03.",
+          "Notification": 0,
+          "IntType": 6,
+          "LocaleKey": "Status_DependencyMod"
+        }
+      ],
+      "Interactions": [
+        {
+          "Type": 9,
+          "Action": 0,
+          "Packages": [
+            2350000000,
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 0,
+          "IntType": 9,
+          "LocaleKey": "Interaction_LoadAfter"
+        }
+      ]
+    },
+    {
+      "SteamId": 2881031511,
+      "Name": "Skyve v4.0 [Stable]",
+      "FileName": "SkyveMod.dll",
+      "AuthorId": 76561190000000004,
+      "Note": "",
+      "ReviewDate": "2026-03-25T12:45:52.147",
+      "Stability": 1,
+      "Usage": 31,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/03",
+          "Title": ""
+        },
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/04",
+          "Title": ""
+        },
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/05",
+          "Title": ""
+        },
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/06",
+          "Title": ""
+        },
+        {
+          "Type": 3,
+          "Url": "https://example.com/links/07",
+          "Title": ""
+        }
+      ],
+      "Statuses": null,
+      "Interactions": [
+        {
+          "Type": 1,
+          "Action": 6,
+          "Packages": [
+            2640000000,
+            2610000000,
+            2420000000
+          ],
+          "Note": "",
+          "Notification": 90,
+          "IntType": 1,
+          "LocaleKey": "Interaction_Successor"
+        },
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            2040656402,
+            2041457644
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        }
+      ]
+    },
+    {
+      "SteamId": 2820000000,
+      "Name": "Trade Sample Controller 0.7.8",
+      "FileName": "SampleController.dll",
+      "AuthorId": 76561190000000005,
+      "Note": "",
+      "ReviewDate": "2023-05-20T14:04:53.9",
+      "Stability": 6,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/08",
+          "Title": ""
+        },
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/09",
+          "Title": ""
+        },
+        {
+          "Type": 3,
+          "Url": "https://example.com/links/10",
+          "Title": ""
+        },
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/11",
+          "Title": ""
+        }
+      ],
+      "Statuses": [
+        {
+          "Type": 5,
+          "Action": 0,
+          "Packages": [],
+          "Note": "",
+          "Notification": 10,
+          "IntType": 5,
+          "LocaleKey": "Status_TestVersion"
+        }
+      ],
+      "Interactions": [
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        },
+        {
+          "Type": 2,
+          "Action": 3,
+          "Packages": [
+            1650000000,
+            2810000000
+          ],
+          "Note": "",
+          "Notification": 0,
+          "IntType": 2,
+          "LocaleKey": "Interaction_Alternative"
+        }
+      ]
+    },
+    {
+      "SteamId": 2840000000,
+      "Name": "Cache Sample v1.6.4",
+      "FileName": "SampleRecallMod.dll",
+      "AuthorId": 76561190000000006,
+      "Note": "",
+      "ReviewDate": "2025-06-03T13:07:30.57",
+      "Stability": 6,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/12",
+          "Title": ""
+        },
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/12",
+          "Title": ""
+        },
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/13",
+          "Title": ""
+        },
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/14",
+          "Title": ""
+        }
+      ],
+      "Statuses": null,
+      "Interactions": [
+        {
+          "Type": 4,
+          "Action": 3,
+          "Packages": [
+            2810000000
+          ],
+          "Note": "Sample note 04.",
+          "Notification": 60,
+          "IntType": 4,
+          "LocaleKey": "Interaction_IncompatibleWith"
+        },
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        }
+      ]
+    },
+    {
+      "SteamId": 3110000000,
+      "Name": "Compound Sample 1.3",
+      "FileName": "SampleCombinedMod.dll",
+      "AuthorId": 76561190000000007,
+      "Note": "",
+      "ReviewDate": "2026-03-25T10:54:11.56",
+      "Stability": 1,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [
+        2342310
+      ],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/15",
+          "Title": ""
+        },
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/16",
+          "Title": ""
+        }
+      ],
+      "Statuses": null,
+      "Interactions": [
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            2040656402,
+            3130000000,
+            3140000000,
+            3120000000
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        }
+      ]
+    },
+    {
+      "SteamId": 841000000,
+      "Name": "CS Sample Map",
+      "FileName": "SampleMapMod.dll",
+      "AuthorId": 76561190000000008,
+      "Note": "Sample note 05.",
+      "ReviewDate": "2023-06-19T10:16:05.37",
+      "Stability": 3,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/17",
+          "Title": ""
+        }
+      ],
+      "Statuses": [
+        {
+          "Type": 1,
+          "Action": 0,
+          "Packages": [],
+          "Note": "",
+          "Notification": 30,
+          "IntType": 1,
+          "LocaleKey": "Status_Deprecated"
+        }
+      ],
+      "Interactions": null
+    },
+    {
+      "SteamId": 2060000000,
+      "Name": "Error Sample Reporting",
+      "FileName": "SampleErrorMod.dll",
+      "AuthorId": 76561190000000009,
+      "Note": "Sample note 06.",
+      "ReviewDate": "2023-05-22T14:50:36.72",
+      "Stability": 6,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/18",
+          "Title": ""
+        }
+      ],
+      "Statuses": [
+        {
+          "Type": 5,
+          "Action": 4,
+          "Packages": [],
+          "Note": "",
+          "Notification": 80,
+          "IntType": 5,
+          "LocaleKey": "Status_TestVersion"
+        },
+        {
+          "Type": 1,
+          "Action": 0,
+          "Packages": [],
+          "Note": "",
+          "Notification": 30,
+          "IntType": 1,
+          "LocaleKey": "Status_Deprecated"
+        }
+      ],
+      "Interactions": null
+    },
+    {
+      "SteamId": 2650000000,
+      "Name": "[BROKEN] Sample Networks V3.18",
+      "FileName": "SampleNetworks.dll",
+      "AuthorId": 76561190000000004,
+      "Note": "Sample note 07.",
+      "ReviewDate": "2026-03-17T15:34:28.69",
+      "Stability": 5,
+      "Usage": 31,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/05",
+          "Title": ""
+        },
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/19",
+          "Title": ""
+        }
+      ],
+      "Statuses": null,
+      "Interactions": [
+        {
+          "Type": 5,
+          "Action": 0,
+          "Packages": [
+            2410000000
+          ],
+          "Note": "",
+          "Notification": 10,
+          "IntType": 5,
+          "LocaleKey": "Interaction_RequirementAlternative"
+        },
+        {
+          "Type": 1,
+          "Action": 6,
+          "Packages": [
+            2410000000
+          ],
+          "Note": "",
+          "Notification": 90,
+          "IntType": 1,
+          "LocaleKey": "Interaction_Successor"
+        },
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            1620000000,
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        }
+      ]
+    },
+    {
+      "SteamId": 2810000000,
+      "Name": "Trade Sample Manager v3.1.16",
+      "FileName": "SampleTransferMod.dll",
+      "AuthorId": 76561190000000006,
+      "Note": "",
+      "ReviewDate": "2026-03-27T12:07:39.467",
+      "Stability": 6,
+      "Usage": 1,
+      "Type": 0,
+      "RequiredDLCs": [],
+      "Tags": null,
+      "Links": [
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/12",
+          "Title": ""
+        },
+        {
+          "Type": 1,
+          "Url": "https://example.com/links/12",
+          "Title": ""
+        },
+        {
+          "Type": 2,
+          "Url": "https://example.com/links/20",
+          "Title": ""
+        },
+        {
+          "Type": 3,
+          "Url": "https://example.com/links/21",
+          "Title": ""
+        },
+        {
+          "Type": 4,
+          "Url": "https://example.com/links/14",
+          "Title": ""
+        }
+      ],
+      "Statuses": null,
+      "Interactions": [
+        {
+          "Type": 3,
+          "Action": 3,
+          "Packages": [
+            2820000000
+          ],
+          "Note": "",
+          "Notification": 30,
+          "IntType": 3,
+          "LocaleKey": "Interaction_SameFunctionality"
+        },
+        {
+          "Type": 1,
+          "Action": 6,
+          "Packages": [
+            1650000000
+          ],
+          "Note": "",
+          "Notification": 90,
+          "IntType": 1,
+          "LocaleKey": "Interaction_Successor"
+        },
+        {
+          "Type": 2,
+          "Action": 3,
+          "Packages": [
+            2820000000
+          ],
+          "Note": "",
+          "Notification": 0,
+          "IntType": 2,
+          "LocaleKey": "Interaction_Alternative"
+        },
+        {
+          "Type": 7,
+          "Action": 1,
+          "Packages": [
+            2040656402
+          ],
+          "Note": "",
+          "Notification": 40,
+          "IntType": 7,
+          "LocaleKey": "Interaction_RequiredPackages"
+        }
+      ]
+    }
+  ],
+  "Authors": [
+    {
+      "SteamId": 76561190000000005,
+      "Name": "Author 05",
+      "Retired": false,
+      "Verified": true,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000002,
+      "Name": "Author 02",
+      "Retired": false,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000008,
+      "Name": "Author 08",
+      "Retired": true,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000009,
+      "Name": "Author 09",
+      "Retired": false,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000001,
+      "Name": "Author 01",
+      "Retired": true,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000007,
+      "Name": "Author 07",
+      "Retired": false,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000003,
+      "Name": "Author 03",
+      "Retired": false,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000004,
+      "Name": "Author 04",
+      "Retired": false,
+      "Verified": true,
+      "Malicious": false,
+      "Manager": false
+    },
+    {
+      "SteamId": 76561190000000006,
+      "Name": "Author 06",
+      "Retired": false,
+      "Verified": false,
+      "Malicious": false,
+      "Manager": false
+    }
+  ],
+  "BlackListedIds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    1000008,
+    1000009,
+    1000010,
+    1000011,
+    1000012,
+    1000013,
+    1000014,
+    1000015
+  ],
+  "BlackListedNames": [
+    "SampleBlocked"
+  ]
+}

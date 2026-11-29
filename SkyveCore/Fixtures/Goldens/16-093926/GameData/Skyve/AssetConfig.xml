@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetConfig>
+  <ExcludedAssets>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/2970000000/sample asset 017.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//1010000000/sample asset 031.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2070000000/sample asset 029.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//1630000000/sample asset 028.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/1020000000/sample asset 015.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/1020000000/sample asset 014.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/1010000000/sample asset 031.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/1630000000/sample asset 028.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/2070000000/sample asset 029.crp</string>
+  </ExcludedAssets>
+</AssetConfig>

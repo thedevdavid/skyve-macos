@@ -1,0 +1,13 @@
+// The app target's version and update settings, in one place for Debug and Release.
+// `tools/release.sh` reads them back through `xcodebuild -showBuildSettings`.
+
+// The version players see, and the build number Sparkle compares. Raise
+// CURRENT_PROJECT_VERSION for every release, or Sparkle won't offer the update.
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 3
+
+// Sparkle's feed and the public half of the EdDSA key pair (see docs/RELEASING.md).
+// Both stay empty until the first release; the updater starts only in Release builds with both
+// set. `//` starts a comment in an xcconfig, so write a URL as `https:/$()/host/appcast.xml`.
+SPARKLE_FEED_URL = https:/$()/thedevdavid.github.io/skyve-macos/appcast.xml
+SPARKLE_PUBLIC_ED_KEY = 5CWbrTO3sqLN1v064vTkMqkFkHz6Za2/HVEy3R+J0YI=

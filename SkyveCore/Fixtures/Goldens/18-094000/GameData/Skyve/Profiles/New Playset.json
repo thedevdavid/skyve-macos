@@ -1,0 +1,57 @@
+{
+  "Name": "New Playset",
+  "Temporary": false,
+  "Assets": [],
+  "Mods": [
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2040656402",
+      "SteamId": 2040656402
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2041457644",
+      "SteamId": 2041457644
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2881031511",
+      "SteamId": 2881031511
+    }
+  ],
+  "ExcludedDLCs": [],
+  "LaunchSettings": {
+    "UseCitiesExe": false,
+    "DebugMono": false,
+    "UnityProfiler": false,
+    "NoWorkshop": false,
+    "ResetAssets": false,
+    "NoAssets": false,
+    "NoMods": false,
+    "LHT": false,
+    "SaveToLoad": null,
+    "LoadSaveGame": false,
+    "DevUi": false,
+    "MapToLoad": null,
+    "StartNewGame": false,
+    "CustomArgs": null,
+    "NewAsset": false,
+    "LoadAsset": false
+  },
+  "LsmSettings": {
+    "LoadEnabled": true,
+    "LoadUsed": true,
+    "SkipFile": null,
+    "UseSkipFile": false
+  },
+  "AutoSave": true,
+  "IsFavorite": false,
+  "Color": null,
+  "LastUsed": "2026-11-26T09:39:54.87578-07:00",
+  "Usage": 0,
+  "Author": 0,
+  "ProfileId": 0,
+  "UnsavedChanges": false,
+  "BannerBytes": null,
+  "Public": false
+}

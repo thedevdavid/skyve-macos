@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetConfig>
+  <ExcludedAssets>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3520000000/sample asset 018.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3520000000/sample asset 019.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3520000000/sample asset 020.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3520000000/sample asset 021.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 016.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 022.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 023.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 024.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 025.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 026.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710/3810000000/sample asset 027.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 016.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 022.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 023.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 024.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 025.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 026.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//3810000000/sample asset 027.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 001.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 002.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 003.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 004.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 005.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 006.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 007.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 008.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 009.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 010.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 011.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 012.crp</string>
+    <string>/users/fixture/library/application support/steam/steamapps/workshop/content/255710//2102000000/sample asset 013.crp</string>
+  </ExcludedAssets>
+</AssetConfig>

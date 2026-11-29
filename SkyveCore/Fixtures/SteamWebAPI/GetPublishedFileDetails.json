@@ -1,0 +1,225 @@
+{
+  "response" : {
+    "publishedfiledetails" : [
+      {
+        "file_size" : "3924948",
+        "hcontent_file" : "1000000000000000004",
+        "publishedfileid" : "2040656402",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          }
+        ],
+        "time_updated" : 1670924686,
+        "title" : "Harmony 2.2.2-0 (Mod Dependency)"
+      },
+      {
+        "file_size" : "538197",
+        "hcontent_file" : "1000000000000000005",
+        "publishedfileid" : "2041457644",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.15.1-f4-compatible"
+          }
+        ],
+        "time_updated" : 1669317362,
+        "title" : "Patch Loader Mod"
+      },
+      {
+        "file_size" : "11368013",
+        "hcontent_file" : "1000000000000000009",
+        "publishedfileid" : "2881031511",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.21.1-f7-compatible"
+          }
+        ],
+        "time_updated" : 1774436924,
+        "title" : "Skyve v4.0 [Stable]"
+      },
+      {
+        "file_size" : "13020600",
+        "hcontent_file" : "1000000000000000007",
+        "publishedfileid" : "2102000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Prop"
+          }
+        ],
+        "time_updated" : 1598613690,
+        "title" : "Basic Sample Decals"
+      },
+      {
+        "file_size" : "8662075",
+        "hcontent_file" : "1000000000000000010",
+        "publishedfileid" : "3520000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Building"
+          },
+          {
+            "tag" : "Residential"
+          },
+          {
+            "tag" : "Residential Low"
+          }
+        ],
+        "time_updated" : 1758242053,
+        "title" : "Plain Sample Houses"
+      },
+      {
+        "file_size" : "145408",
+        "hcontent_file" : "1000000000000000006",
+        "publishedfileid" : "2060000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.13.1-f1-compatible"
+          }
+        ],
+        "time_updated" : 1595164167,
+        "title" : "Error Sample Reporting"
+      },
+      {
+        "file_size" : "905533",
+        "hcontent_file" : "1000000000000000002",
+        "publishedfileid" : "841000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          }
+        ],
+        "time_updated" : 1607215024,
+        "title" : "CS Sample Map"
+      },
+      {
+        "file_size" : "1304180",
+        "hcontent_file" : "1000000000000000003",
+        "publishedfileid" : "1330000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Prop"
+          }
+        ],
+        "time_updated" : 1526824295,
+        "title" : "Waste Bin - Color Variation"
+      },
+      {
+        "file_size" : "1762620",
+        "hcontent_file" : "1000000000000000008",
+        "publishedfileid" : "2810000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          }
+        ],
+        "time_updated" : 1795571021,
+        "title" : "Trade Sample Manager v3.1.41"
+      },
+      {
+        "publishedfileid" : "1",
+        "result" : 9
+      },
+      {
+        "file_size" : "135091",
+        "hcontent_file" : "1000000000000000011",
+        "publishedfileid" : "2840000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          }
+        ],
+        "time_updated" : 1743046024,
+        "title" : "Cache Sample v1.6.4"
+      },
+      {
+        "publishedfileid" : "2360000000",
+        "result" : 9
+      },
+      {
+        "file_size" : "195080",
+        "hcontent_file" : "1000000000000000012",
+        "publishedfileid" : "3110000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.21.1-f9-compatible"
+          }
+        ],
+        "time_updated" : 1790808922,
+        "title" : "Compound Sample 1.3.1"
+      },
+      {
+        "file_size" : "592691",
+        "hcontent_file" : "1000000000000000013",
+        "publishedfileid" : "2820000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.15.1-f4-compatible"
+          }
+        ],
+        "time_updated" : 1668830309,
+        "title" : "Trade Sample Controller 0.7.8"
+      },
+      {
+        "file_size" : "9578465",
+        "hcontent_file" : "100000000000000014",
+        "publishedfileid" : "2650000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.16.1-f2-compatible"
+          }
+        ],
+        "time_updated" : 1680099461,
+        "title" : "[BROKEN] Sample Networks V3.18"
+      },
+      {
+        "file_size" : "159727",
+        "hcontent_file" : "1000000000000000015",
+        "publishedfileid" : "2105000000",
+        "result" : 1,
+        "tags" : [
+          {
+            "tag" : "Mod"
+          },
+          {
+            "tag" : "1.17.0-f3-compatible"
+          }
+        ],
+        "time_updated" : 1685284369,
+        "title" : "Grid Sample Manager 1.1"
+      }
+    ],
+    "result" : 1,
+    "resultcount" : 16
+  }
+}

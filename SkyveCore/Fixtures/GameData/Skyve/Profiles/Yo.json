@@ -1,0 +1,179 @@
+{
+  "Name": "Yo",
+  "Temporary": false,
+  "Assets": [
+    {
+      "RelativePath": "%WORKSHOP%/1120000000/Sample Asset 030 Φ.crp",
+      "SteamId": 1120000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1330000000/Sample Asset 032.crp",
+      "SteamId": 1330000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1330000000/Sample Asset 033.crp",
+      "SteamId": 1330000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1330000000/Sample Asset 034.crp",
+      "SteamId": 1330000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1330000000/Sample Asset 035.crp",
+      "SteamId": 1330000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1330000000/Sample Asset 036.crp",
+      "SteamId": 1330000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 001.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 002.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 003.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 004.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 005.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 006.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 007.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 008.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 009.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 010.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 011.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 012.crp",
+      "SteamId": 2102000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2102000000/Sample Asset 013.crp",
+      "SteamId": 2102000000
+    }
+  ],
+  "Mods": [
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/HardMode",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedMoney",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedOilAndOre",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedSoil",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlockAll",
+      "SteamId": 0
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%LOCALAPPDATA%/Addons/Mods/Cupertino",
+      "SteamId": 0
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2040656402",
+      "SteamId": 2040656402
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2041457644",
+      "SteamId": 2041457644
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2810000000",
+      "SteamId": 2810000000
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2881031511",
+      "SteamId": 2881031511
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%WORKSHOP%/841000000",
+      "SteamId": 841000000
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%WORKSHOP%//2810000000",
+      "SteamId": 2810000000
+    }
+  ],
+  "ExcludedDLCs": [],
+  "LaunchSettings": {
+    "UseCitiesExe": false,
+    "DebugMono": false,
+    "UnityProfiler": false,
+    "NoWorkshop": false,
+    "ResetAssets": false,
+    "NoAssets": false,
+    "NoMods": false,
+    "LHT": false,
+    "SaveToLoad": null,
+    "LoadSaveGame": false,
+    "DevUi": true,
+    "MapToLoad": null,
+    "StartNewGame": false,
+    "CustomArgs": "",
+    "NewAsset": false,
+    "LoadAsset": false
+  },
+  "LsmSettings": {
+    "LoadEnabled": true,
+    "LoadUsed": true,
+    "SkipFile": null,
+    "UseSkipFile": false
+  },
+  "AutoSave": true,
+  "IsFavorite": false,
+  "Color": "199, 38, 38",
+  "LastUsed": "2026-09-28T18:16:24.326073-07:00",
+  "Usage": -1,
+  "Author": 0,
+  "ProfileId": 0,
+  "UnsavedChanges": false,
+  "BannerBytes": null,
+  "Public": false
+}

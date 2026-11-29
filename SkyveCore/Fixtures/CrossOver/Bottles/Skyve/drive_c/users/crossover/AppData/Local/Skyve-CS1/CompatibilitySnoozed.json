@@ -1,0 +1,44 @@
+[
+  {
+    "SteamId": 681000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 2890000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 3710000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 2320000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 2340000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 1710000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  },
+  {
+    "SteamId": 2330000000,
+    "ReportType": 2,
+    "StatusType": 7,
+    "StatusAction": 1
+  }
+]

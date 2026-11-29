@@ -1,0 +1,21 @@
+# A missing `.enabled` key means disabled
+
+The gate before write support asked why some mod folders have no `.enabled` key in `userGameState.cgs`, before a missing key could be treated as "disabled". The answer is that the game never writes a key until something sets the mod's flag, and it reads a missing key as `false`. So a **Mod** with no key is not **Enabled**. The library still tells "no key" apart from a `false` key, because an **Apply** must not write a `false` key that isn't there.
+
+## Evidence
+
+- **The game.** In `ColossalManaged.dll`, `PluginManager.PluginInfo.get_isEnabled` and `get_isEnabledNoOverride` build `name + modPath.GetHashCode() + ".enabled"` and read it as `new SavedBool(key, assetStateSettingsFile, false)`, so the default is `false`. `set_isEnabled` is the one method that sets the key's value. `set_overrideState` reads the key, to compare the state before and after, but never sets it. This was read from the IL with `monodis`, from the install in the user's Steam library.
+- **Who sets the key.** `Assembly-CSharp.dll` calls `set_isEnabled` in exactly 10 places. Six pass `false`: `PluginHelper.ValidatePlugins`, `CategoryContentPanel.RefreshAssetsModImpl` and `RefreshAssetsCameraScriptImpl`, one in `EntryData.SetActive`, `PackageEntry.DisableAllAssets` and `ScenarioSettingsPanel.RefreshModsList`. The other four pass `true` or the toggle's value, and all are the content manager's own toggles: two in `EntryData.SetActive`, one in the closure that runs after its confirmation prompt, and `PackageEntry.EnableAssetPreset`. `ColossalManaged.dll` has no caller. Nothing turns on a newly installed mod.
+- **The override.** `get_isEnabled` returns an override state instead of the key when one is set. `LoadingManager.MetaDataLoaded` sets one while a level loads, and the level's unload clears it. It lives in memory only and never writes a key, so it doesn't change what the file says.
+- **The Companion mod.** `SkyveMod`'s only patch on `PluginInfo.set_isEnabled` replaces the state-changed event; it doesn't change the default or write keys. `SkyveIPatch`'s `GameStateUtil.IsModEnabled` returns `null` for a missing key, and its one caller is commented out.
+- **Skyve.** `ColossalOrderUtil.GetEnabledSetting` reads the same key with `def: false`, so Skyve shows a mod with no key as disabled. It writes a key only when the player or an **Apply** sets one.
+- **The live copy, 2026-11-26.** Of the 115 `ModConfig.xml` entries, and of every mod folder with a DLL, three have no key: Workshop items 2060000000, 3820000000 and 841000000 (the ids the anonymized fixtures and goldens give them). All three were downloaded on 24–25 November. The **Current playset** `Yo` lists two of them with `Enabled: false`, and doesn't list 2060000000, subscribed after the playset was last saved. Nobody has turned them on, so no key was ever written.
+- **The other direction.** The file also holds keys that match no installed folder. Four belong to Workshop items and a local mod that are no longer installed: the game never deletes a key. The other four are 32-digit hex names with no hash. Those are asset keys (`<checksum>.enabled`), not mod keys.
+- **The count of 6.** The research's "104 of 110 keys found" (3 Workshop items and 3 local mods) was counted on an earlier copy, which can't be reproduced. The cause found here covers both directions.
+
+## Consequences
+
+- `EnabledFlag.noFlag` stays a separate case, but the library and the app show it as disabled ("Disabled, no key yet").
+- An **Apply** that turns such a mod on appends a `true` key. One that keeps it **Included** but off writes nothing. One that excludes it writes a `false` key, because Skyve disables every mod it excludes (the Wine Skyve goldens of 2026-11-26, recorded in `docs/DECISIONS.md`).
+- With **Included** and **Enabled** not kept apart (Skyve's default, see `docs/DECISIONS.md`), a launch gives every installed mod a key, `true` when it is **Included**, as Skyve's launcher does, and an **Included** mod with no key reads as disabled, so it is excluded when the app next starts or the game quits.
+- The keys that match no folder are left alone. Removing them is cleanup, and the game ignores them.

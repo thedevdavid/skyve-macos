@@ -1,0 +1,227 @@
+{
+  "2810000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2810000000.jpg",
+    "AuthorId": 76561190000000001,
+    "Description": "Sample description.",
+    "ServerTime": "2026-11-25T01:43:41Z",
+    "ServerSize": 1762620,
+    "Subscribers": 226026,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 2337,
+    "IsMod": true,
+    "RequiredPackageIds": [
+      2040656402
+    ],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Trade Sample Manager v3.1.41",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 2810000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2810000000",
+    "Timestamp": "2026-11-25T21:27:48.009532-07:00"
+  },
+  "3520000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/3520000000.jpg",
+    "AuthorId": 76561190000000002,
+    "Description": "Sample description.",
+    "ServerTime": "2025-09-19T00:34:13Z",
+    "ServerSize": 8662075,
+    "Subscribers": 12404,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 156,
+    "IsMod": false,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Plain Sample Houses",
+    "Tags": [
+      "Building",
+      "Residential",
+      "Residential Low"
+    ],
+    "Id": 3520000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=3520000000",
+    "Timestamp": "2026-11-25T21:27:48.434287-07:00"
+  },
+  "2102000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2102000000.jpg",
+    "AuthorId": 76561190000000003,
+    "Description": "Sample description.",
+    "ServerTime": "2020-08-28T11:21:30Z",
+    "ServerSize": 13020600,
+    "Subscribers": 87068,
+    "IsCollection": false,
+    "Score": 89,
+    "ScoreVoteCount": 486,
+    "IsMod": false,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Basic Sample Decals",
+    "Tags": [
+      "Prop"
+    ],
+    "Id": 2102000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2102000000",
+    "Timestamp": "2026-11-25T21:27:47.25824-07:00"
+  },
+  "2040656402": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2040656402.jpg",
+    "AuthorId": 76561190000000004,
+    "Description": "Sample description.",
+    "ServerTime": "2022-12-13T09:44:46Z",
+    "ServerSize": 3924948,
+    "Subscribers": 4251875,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 18384,
+    "IsMod": true,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Harmony 2.2.2-0 (Mod Dependency)",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 2040656402,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2040656402",
+    "Timestamp": "2026-11-25T21:27:47.257997-07:00"
+  },
+  "1330000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/1330000000.jpg",
+    "AuthorId": 76561190000000005,
+    "Description": "Sample description.",
+    "ServerTime": "2018-05-20T13:51:35Z",
+    "ServerSize": 1304180,
+    "Subscribers": 46620,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 394,
+    "IsMod": false,
+    "RequiredPackageIds": [
+      2105000000
+    ],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Waste Bin - Color Variation",
+    "Tags": [
+      "Prop"
+    ],
+    "Id": 1330000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=1330000000",
+    "Timestamp": "2026-11-25T21:27:46.668842-07:00"
+  },
+  "2041457644": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2041457644.jpg",
+    "AuthorId": 76561190000000006,
+    "Description": "Sample description.",
+    "ServerTime": "2022-11-24T19:16:02Z",
+    "ServerSize": 538197,
+    "Subscribers": 1291968,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 5835,
+    "IsMod": true,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Patch Loader Mod",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 2041457644,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2041457644",
+    "Timestamp": "2026-11-25T21:27:47.257999-07:00"
+  },
+  "2881031511": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2881031511.jpg",
+    "AuthorId": 76561190000000007,
+    "Description": "Sample description.",
+    "ServerTime": "2026-03-25T11:08:44Z",
+    "ServerSize": 11368013,
+    "Subscribers": 613804,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 4817,
+    "IsMod": true,
+    "RequiredPackageIds": [
+      2040656402,
+      2041457644
+    ],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Skyve v4.0 [Stable]",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 2881031511,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2881031511",
+    "Timestamp": "2026-11-25T21:27:48.009592-07:00"
+  },
+  "841000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/841000000.jpg",
+    "AuthorId": 76561190000000008,
+    "Description": "Sample description.",
+    "ServerTime": "2020-12-06T00:37:04Z",
+    "ServerSize": 905533,
+    "Subscribers": 368749,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 4028,
+    "IsMod": true,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "CS Sample Map",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 841000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=841000000",
+    "Timestamp": "2026-11-25T21:27:48.434529-07:00"
+  },
+  "2060000000": {
+    "ThumbnailUrl": "https://example.com/thumbnails/2060000000.jpg",
+    "AuthorId": 76561190000000013,
+    "Description": "Sample description.",
+    "ServerTime": "2020-07-19T13:09:27Z",
+    "ServerSize": 145408,
+    "Subscribers": 49782,
+    "IsCollection": false,
+    "Score": 100,
+    "ScoreVoteCount": 1244,
+    "IsMod": true,
+    "RequiredPackageIds": [],
+    "IsRemoved": false,
+    "IsIncompatible": false,
+    "IsBanned": false,
+    "IsInvalid": false,
+    "Name": "Error Sample Reporting",
+    "Tags": [
+      "Mod"
+    ],
+    "Id": 2060000000,
+    "Url": "https://steamcommunity.com/workshop/filedetails/?id=2060000000",
+    "Timestamp": "2026-11-25T21:27:47.258009-07:00"
+  }
+}

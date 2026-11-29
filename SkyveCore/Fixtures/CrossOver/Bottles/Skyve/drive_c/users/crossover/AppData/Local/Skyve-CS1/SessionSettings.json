@@ -1,0 +1,79 @@
+{
+  "FirstTimeSetupCompleted": true,
+  "CurrentProfile": "Yo",
+  "LastWindowsBounds": "284, 238, 1232, 731",
+  "WindowWasMaximized": false,
+  "SubscribeFirstTimeShown": true,
+  "CleanupFirstTimeShown": true,
+  "FpsBoosterLogWarning": false,
+  "LastVersionNotification": "4.0.0.0",
+  "LastVersioningNumber": 0,
+  "DashboardFirstTimeShown": false,
+  "UserSettings": {
+    "LinkModAssets": true,
+    "ShowDatesRelatively": true,
+    "AdvancedIncludeEnable": true,
+    "DisableNewModsByDefault": true,
+    "DisableNewAssetsByDefault": false,
+    "OverrideGameChanges": false,
+    "FilterOutPackagesWithOneAsset": false,
+    "FilterOutPackagesWithMods": false,
+    "AdvancedLaunchOptions": true,
+    "HidePseudoMods": false,
+    "ShowFolderSettings": false,
+    "AlwaysOpenFiltersAndActions": false,
+    "OpenLinksInBrowser": false,
+    "ResetScrollOnPackageClick": false,
+    "FlipItemCopyFilterAction": false,
+    "DisablePackageCleanup": false,
+    "ShowAllReferencedPackages": false,
+    "TreatOptionalAsRequired": false,
+    "ForceDownloadAndDeleteAsSoonAsRequested": false,
+    "AssumeInternetConnectivity": false,
+    "SnapDashToGrid": false,
+    "PageSettings": {
+      "None": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "Assets": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "Packages": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "Mods": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "Profiles": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "User": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      },
+      "Generic": {
+        "Sorting": 0,
+        "DescendingSort": false,
+        "GridView": false,
+        "Compact": false
+      }
+    }
+  }
+}

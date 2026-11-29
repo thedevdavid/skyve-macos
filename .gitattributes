@@ -1,0 +1,3 @@
+# Fixtures are byte-exact copies of files Skyve and the game write (CRLF, no trailing
+# newline). Never normalise their line endings.
+SkyveCore/Fixtures/** -text

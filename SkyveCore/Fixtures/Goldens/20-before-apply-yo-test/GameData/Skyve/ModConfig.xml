@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModConfig>
+  <SavedModsInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>49</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2860000000</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>94</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/common/Cities_Skylines/Cities.app/Contents/Resources/Files/Mods/UnlockAll</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>95</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/common/Cities_Skylines/Cities.app/Contents/Resources/Files/Mods/UnlimitedSoil</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>96</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/common/Cities_Skylines/Cities.app/Contents/Resources/Files/Mods/UnlimitedOilAndOre</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>97</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/common/Cities_Skylines/Cities.app/Contents/Resources/Files/Mods/UnlimitedMoney</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>98</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/common/Cities_Skylines/Cities.app/Contents/Resources/Files/Mods/HardMode</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>102</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2881031511</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>111</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2041457644</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>112</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2040656402</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>93</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Colossal Order/Cities_Skylines/Addons/Mods/Cupertino</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>18</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3730000000</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>true</Excluded>
+      <LoadOrder>91</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Colossal Order/Cities_Skylines/Addons/Mods/TestLocalMod</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>true</Excluded>
+      <LoadOrder>92</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Colossal Order/Cities_Skylines/Addons/Mods/LocalLights</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>5</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/841000000</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>13</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3830000000</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>14</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/3820000000</Path>
+    </SavedModInfo>
+    <SavedModInfo>
+      <Excluded>false</Excluded>
+      <LoadOrder>76</LoadOrder>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2060000000</Path>
+    </SavedModInfo>
+  </SavedModsInfo>
+</ModConfig>
