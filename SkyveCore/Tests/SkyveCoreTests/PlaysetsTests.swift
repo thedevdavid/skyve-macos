@@ -724,8 +724,41 @@ struct PlaysetEditingTests {
         try Self.expectConverted(try #require(await copy.playset("Old")), roots: copy.roots)
     }
 
-    @Test(.disabled("Pending: a Load Order Mod playset in LOMPlaysets and Wine Skyve's conversion of it"))
-    func convertsLoadOrderModPlaysetToSkyveBytes() {}
+    /// The golden: one Load Order Mod playset in `LoadOrder/LOMPlaysets/`, and what Wine Skyve
+    /// made of it when it started: the new playset, last used when the file was last written,
+    /// and the file moved into `Legacy/`. Git keeps no modification dates, so the copy's file
+    /// gets back the one Skyve stamped. Skyve's start writes other files too; only the
+    /// conversion is compared.
+    @Test(
+        "converting a Load Order Mod playset writes the same playset as Wine Skyve",
+        .disabled("Pending: Goldens/2026-11-29/lom-convert/{before,after}, a Load Order Mod playset in LOMPlaysets and Wine Skyve's conversion of it")
+    )
+    func convertsLoadOrderModPlaysetToSkyveBytes() async throws {
+        let folder = "LoadOrder/LOMPlaysets"
+        let beforeData = GoldenRun.gameData(of: "lom-convert/before", run: GoldenRun.operationsRun)
+        let afterData = GoldenRun.gameData(of: "lom-convert/after", run: GoldenRun.operationsRun)
+        let names = try FileManager.default.contentsOfDirectory(atPath: beforeData.appending(path: folder).path(percentEncoded: false))
+            .filter { $0.lowercased().hasSuffix(".xml") }
+        let file = try #require(names.count == 1 ? names.first : nil, "\(names)")
+        let name = String(file.dropLast(".xml".count))
+        let playset = "Skyve/Profiles/\(name).json"
+        let skyve = try #require(GoldenRun.files(of: "lom-convert/after", run: GoldenRun.operationsRun)[playset])
+        #expect(GoldenRun.files(of: "lom-convert/before", run: GoldenRun.operationsRun)[playset] == nil)
+
+        let run = try GoldenRun(before: "lom-convert/before", run: GoldenRun.operationsRun)
+        let (lastUsed, timeZone) = try GoldenRun.lastUsed(of: name, in: "lom-convert/after", run: GoldenRun.operationsRun)
+        let input = run.roots.gameData.appending(path: "\(folder)/\(file)")
+        try FileManager.default.setAttributes([.modificationDate: lastUsed], ofItemAtPath: input.path(percentEncoded: false))
+
+        let conversion = try await run.core().convertLoadOrderModPlaysets(timeZone: timeZone)
+
+        #expect(conversion.converted == [name])
+        #expect(run.files()[playset] == skyve)
+        let moved = "\(folder)/Legacy/\(file)"
+        let skyveMoved = try #require(FileManager.default.contents(atPath: afterData.appending(path: moved).path(percentEncoded: false)))
+        #expect(FileManager.default.contents(atPath: run.roots.gameData.appending(path: moved).path(percentEncoded: false)) == skyveMoved)
+        #expect(!FileManager.default.fileExists(atPath: input.path(percentEncoded: false)))
+    }
 
     /// What Skyve makes of ``loadOrderModPlayset``: the included entries only, with `/`
     /// separators, Workshop ids from the paths, the DLCs and the Loading Screen Mod settings.

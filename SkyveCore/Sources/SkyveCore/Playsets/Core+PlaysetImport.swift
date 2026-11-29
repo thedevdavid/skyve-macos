@@ -14,7 +14,7 @@ extension Core {
     /// Imports a playset file, or the `Skyve\LogProfile.json` playset inside one of Skyve's log
     /// zips, as a new playset named `name`, and returns that name. The file is copied with its
     /// bytes, never moved, and isn't made current. A Load Order Mod `.xml` playset is
-    /// converted as ``convertLoadOrderModPlaysets()`` converts one, and left where it is, as
+    /// converted as ``convertLoadOrderModPlaysets(timeZone:)`` converts one, and left where it is, as
     /// Skyve's import leaves it.
     ///
     /// Where it differs from Skyve on purpose: Skyve moves the file into `Profiles/`, and opens

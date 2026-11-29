@@ -47,8 +47,9 @@ public struct CaptureRequest: Sendable {
     /// A snapshot folder of the user's own Wine Skyve run, holding `GameData/` (the Skyve
     /// folder, `userGameState.cgs`, `LoadingScreenModRevisited.xml`) and
     /// `appworkshop_255710.acf`. When set, those files come from it instead of the live
-    /// folders, its Skyve folder's `SubscriptionTransfer.xml` and Loading Screen Mod settings
-    /// are copied too, and no bottle or Cupertino report is. Packages still come from the live
+    /// folders, its Skyve folder's `SubscriptionTransfer.xml`, Loading Screen Mod settings and
+    /// Load Order Mod playsets (`LoadOrder/LOMPlaysets/` and its `Legacy/`) are copied too, and
+    /// no bottle or Cupertino report is. Packages still come from the live
     /// folders. Snapshots are only read.
     public var snapshot: URL?
 
@@ -169,6 +170,12 @@ public struct FixtureCapture: Sendable {
                 source: gameData.appending(path: Self.loadingScreenModSettings),
                 destination: "\(FixtureLayout.gameData)/\(Self.loadingScreenModSettings)"
             ))
+            // Load Order Mod playsets, and the ones Skyve's conversion moved into `Legacy/`.
+            for folder in [Self.loadOrderModPlaysets, "\(Self.loadOrderModPlaysets)/Legacy"] {
+                copies += try files(in: gameData.appending(path: folder, directoryHint: .isDirectory))
+                    .filter { $0.pathExtension.lowercased() == "xml" }
+                    .map { PlannedCopy(source: $0, destination: "\(FixtureLayout.gameData)/\(folder)/\($0.lastPathComponent)") }
+            }
         }
 
         for id in request.items.workshopIDs.sorted() {
@@ -182,6 +189,9 @@ public struct FixtureCapture: Sendable {
 
     /// Loading Screen Mod's settings file in the **Game data folder**.
     static let loadingScreenModSettings = "LoadingScreenModRevisited.xml"
+
+    /// The Load Order Mod's playsets in the **Game data folder**, which Skyve converts.
+    static let loadOrderModPlaysets = "LoadOrder/LOMPlaysets"
 
     /// The **Workshop record**, below the Steam folder.
     static let workshopRecordPath = "steamapps/workshop/\(TrimmedFile.workshopRecord.rawValue)"

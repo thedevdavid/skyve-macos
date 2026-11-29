@@ -16,6 +16,8 @@ A state the live data doesn't contain is derived in a `TemporaryFixtures` copy a
 
 The files were captured from the live folders, then every third-party Workshop id and name was mapped to a synthetic one with one private mapping, kept outside the repository: ids keep their digit count, first two digits and order; titles, assets, folders, authors (`Author NN`), DLC creators (`Creator NN`), catalogue notes, links (`https://example.com/links/NN`) and Cupertino's fix and check ids (`sample.fix-NN`, `advisory.sample-NN`) are replaced the same way everywhere, the goldens and the tests included. The **Companion mod** (2881031511), Harmony (2040656402), Patch Loader (2041457644), the game (255710) and its own mods, Cupertino, and the DLC ids and names are kept. The `.enabled` keys in every `userGameState.cgs` were recomputed for the mapped paths, as the capture recomputes them.
 
+The anonymizer that applies this mapping to a new capture lives with the mapping, outside the repository, in `~/Documents/skyve-macos-gate/anon/`.
+
 ## Rebuilding
 
 One command captures the whole tree from this Mac's live folders into a new temporary folder:
@@ -92,4 +94,5 @@ tools/capture-goldens.sh
 - Each `Goldens/<snapshot>/` is one snapshot: its `GameData/` (the Skyve folder, `userGameState.cgs`, `LoadingScreenModRevisited.xml` and the local mods' placeholders) and its Workshop record. `Goldens/Packages/` holds the package tree every snapshot shares.
 - They are captured with `capture-fixtures --snapshot`, trimmed, sanitised and recomputed like the fixtures above, to their own item set: the **Required mods**, the mods the Yo-test apply excludes, Sample Tiles 2, and a few asset packages with real and phantom exclusions.
 - The operations, as snapshot pairs: applying Yo-test (`20-before-apply-yo-test` → `21-after-apply-yo-test`) and Yo back (`→ 22-after-apply-yo`); creating an empty playset, which Skyve also applied (`15-093855` → `16-093926`); renaming it (`→ 17-093936`); creating one from the game (`→ 18-094000`); including Sample Tiles 2 (`→ 19-094033`) and enabling it (`→ 20-094041`). `22-unsubscribe-queued` is `22-after-apply-yo` with Skyve's `SubscriptionTransfer.xml` after unsubscribing 2710000000.
+- A later run is a subfolder named after its date, with its own `Packages/` and one `<operation>/before` and `<operation>/after` snapshot per operation, captured with `tools/capture-goldens.sh --run <date> <snapshots folder>`. `Goldens/2026-11-29/` is pending: excluding a DLC (`dlc-exclude`), a launch in Skyve's simple mode (`simple-mode-launch`) and converting a Load Order Mod playset (`lom-convert`, whose snapshots also hold `LoadOrder/LOMPlaysets/`).
 - The trimmed `userGameState.cgs` goes through this app's settings-file writer like the fixture's. The byte proof for the untrimmed files, the `.cgs` included, is the live suite's run against the snapshots themselves.

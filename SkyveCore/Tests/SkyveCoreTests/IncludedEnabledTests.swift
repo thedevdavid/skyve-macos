@@ -83,8 +83,28 @@ struct IncludedEnabledTests {
         #expect(await core.playsets().playsets.first { $0.name == "Yo" }?.mods.contains { $0.package == target.id } == false)
     }
 
-    @Test("a launch in simple mode writes the same userGameState.cgs as Wine Skyve", .disabled("Pending: Wine Skyve's userGameState.cgs after a launch with AdvancedIncludeEnable off"))
-    func matchesWineSkyveLaunchBytes() {}
+    /// The golden: Wine Skyve's `userGameState.cgs` as its launcher wrote it with
+    /// AdvancedIncludeEnable off, every mod's flag set to whether it is included, before the
+    /// game started. Skyve's launch writes nothing else in the Game data folder.
+    @Test(
+        "a launch in simple mode writes the same userGameState.cgs as Wine Skyve",
+        .disabled("Pending: Goldens/2026-11-29/simple-mode-launch/{before,after}, Wine Skyve's userGameState.cgs after a launch with AdvancedIncludeEnable off")
+    )
+    func matchesWineSkyveLaunchBytes() async throws {
+        let before = GoldenRun.files(of: "simple-mode-launch/before", run: GoldenRun.operationsRun)
+        let skyve = GoldenRun.files(of: "simple-mode-launch/after", run: GoldenRun.operationsRun)
+        #expect(skyve.keys.filter { skyve[$0] != before[$0] } == ["userGameState.cgs"])
+
+        let run = try GoldenRun(before: "simple-mode-launch/before", run: GoldenRun.operationsRun)
+        let core = run.core()
+        core.setEnabledFollowsIncluded(true)
+        _ = try await core.matchEnabledToIncluded()
+
+        let ours = run.files()
+        for file in Set(ours.keys).union(skyve.keys).sorted() {
+            #expect(ours[file] == skyve[file], "\(file)")
+        }
+    }
 
     @Test("in Read-only mode neither write changes a file")
     func refusedInReadOnlyMode() async throws {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// What ``Core/convertLoadOrderModPlaysets(now:)`` did.
+/// What ``Core/convertLoadOrderModPlaysets(timeZone:)`` did.
 public struct LoadOrderModConversion: Sendable, Equatable {
     /// The new playsets, by name. Each one's Load Order Mod file was moved into `Legacy/`.
     public var converted: [String]
@@ -25,8 +25,8 @@ extension Core {
     /// Skyve does when it starts: the playset is named after the file, and the file is moved
     /// into `LOMPlaysets/Legacy/` together with the new playset's write, so neither happens
     /// without the other. A file whose name a playset already has is left alone, as Skyve
-    /// leaves it.
-    public func convertLoadOrderModPlaysets() async throws(PlaysetEditFailure) -> LoadOrderModConversion {
+    /// leaves it. Each playset is last used when its file was last written, in `timeZone`.
+    public func convertLoadOrderModPlaysets(timeZone: TimeZone = .current) async throws(PlaysetEditFailure) -> LoadOrderModConversion {
         try await refuseInReadOnlyMode()
         return try await serially { () async throws(PlaysetEditFailure) -> LoadOrderModConversion in
             var outcome = LoadOrderModConversion(converted: [], skipped: [:], stopped: nil)
@@ -42,7 +42,7 @@ extension Core {
                 }
                 let bytes: Data
                 do throws(PlaysetEditFailure) {
-                    bytes = try loadOrderModPlaysetBytes(of: file, named: name)
+                    bytes = try loadOrderModPlaysetBytes(of: file, named: name, timeZone: timeZone)
                 } catch {
                     outcome.skipped[name] = error.message
                     continue
@@ -66,8 +66,8 @@ extension Core {
     }
 
     /// The bytes of the playset Skyve makes of a Load Order Mod file, named `name`, last used
-    /// when the file was last written.
-    func loadOrderModPlaysetBytes(of file: URL, named name: String) throws(PlaysetEditFailure) -> Data {
+    /// when the file was last written, in `timeZone`.
+    func loadOrderModPlaysetBytes(of file: URL, named name: String, timeZone: TimeZone = .current) throws(PlaysetEditFailure) -> Data {
         let contents: Data
         let modified: Date
         do {
@@ -85,7 +85,7 @@ extension Core {
         let local = PathTokens(roots: roots)
         return legacy.playset(
             named: name,
-            lastUsed: PlaysetDocument.dotNetLocalTime(modified, in: .current),
+            lastUsed: PlaysetDocument.dotNetLocalTime(modified, in: timeZone),
             tokens: PathTokens(roots.seenByGame),
             skipFileExists: { FileManager.default.fileExists(atPath: local.localPath($0)) }
         ).bytes

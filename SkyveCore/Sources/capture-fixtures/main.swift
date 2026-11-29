@@ -28,7 +28,8 @@ let usage = """
       --snapshot <folder>        Take the Game data files and the Workshop record from this
                                  snapshot of a Wine Skyve run (GameData/ and
                                  appworkshop_255710.acf) instead of the live folders, with
-                                 SubscriptionTransfer.xml and LoadingScreenModRevisited.xml.
+                                 SubscriptionTransfer.xml, LoadingScreenModRevisited.xml and
+                                 the Load Order Mod playsets in LoadOrder/LOMPlaysets/.
                                  Packages still come from the live folders.
 
     Review the output before copying anything into SkyveCore/Fixtures/.

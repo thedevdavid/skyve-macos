@@ -3,15 +3,25 @@
 # Snapshots and live folders are only read.
 #
 # Usage: tools/capture-goldens.sh [<gate folder>]
-# The gate folder (default ~/Documents/skyve-macos-gate) holds snapshots/<label>/ from
-# snap.sh and transfer/<file>.xml. The goldens' item set is private and never committed: the
-# script sources ${SKYVE_GOLDENS_SET:-<gate folder>/goldens-set.sh}, which defines the bash
-# array `items` (the Workshop items the goldens are trimmed to) and `transfer` (the queue
-# golden's SubscriptionTransfer.xml; `$gate` is set when it is sourced).
+#        tools/capture-goldens.sh --run <name> <snapshots folder> [<gate folder>]
+#
+# The first form captures the run of 2026-11-26. Its gate folder (default
+# ~/Documents/skyve-macos-gate) holds snapshots/<label>/ from snap.sh and transfer/<file>.xml.
+#
+# The second form captures a later run, named after its date, from a folder holding one
+# <operation>/before/ and <operation>/after/ snapshot per operation (each with GameData/ and
+# appworkshop_255710.acf, as snap.sh writes them), into <out>/<name>/, the layout of
+# SkyveCore/Fixtures/Goldens/<name>/. The operations the tests expect are dlc-exclude,
+# simple-mode-launch and lom-convert.
+#
+# The goldens' item set is private and never committed: the script sources
+# ${SKYVE_GOLDENS_SET:-<gate folder>/goldens-set.sh}, which defines the bash array `items`
+# (the Workshop items the goldens are trimmed to) and, for the first form, `transfer` (the
+# queue golden's SubscriptionTransfer.xml; `$gate` is set when it is sourced).
 #
 # Each snapshot is captured with `capture-fixtures --snapshot`, trimmed to that item set. The
-# package tree is the same for every snapshot, so it is kept once, in Packages/; each snapshot
-# keeps its Game data folder and Workshop record.
+# package tree is the same for every snapshot of a run, so it is kept once, in the run's
+# Packages/; each snapshot keeps its Game data folder and Workshop record.
 #
 # The output is sanitised but still real data. SkyveCore/Fixtures/Goldens/ is anonymized, so
 # the output is a starting point: transform it with the private mapping (and recompute the
@@ -20,6 +30,13 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
+run=""
+if [[ "${1:-}" == --run ]]; then
+    [[ $# -ge 3 ]] || { echo "Usage: tools/capture-goldens.sh --run <name> <snapshots folder> [<gate folder>]" >&2; exit 2; }
+    run="$2"
+    run_snapshots="$(cd "$3" && pwd)"
+    shift 3
+fi
 gate="${1:-$HOME/Documents/skyve-macos-gate}"
 
 set_file="${SKYVE_GOLDENS_SET:-$gate/goldens-set.sh}"
@@ -29,7 +46,9 @@ if [[ ! -f "$set_file" ]]; then
 fi
 # shellcheck source=/dev/null
 source "$set_file"
-for name in items transfer; do
+required=(items)
+[[ -z "$run" ]] && required+=(transfer)
+for name in "${required[@]}"; do
     [[ -n "${!name+set}" ]] || { echo "$set_file doesn't define $name" >&2; exit 1; }
 done
 
@@ -37,15 +56,33 @@ out="$(mktemp -d -t skyve-goldens)"
 work="$(mktemp -d -t skyve-goldens-work)"
 trap 'rm -rf "$work"' EXIT
 
-# The snapshots of each operation's before and after.
-snapshots=(20-before-apply-yo-test 21-after-apply-yo-test 22-after-apply-yo 15-093855 16-093926
-    17-093936 18-094000 19-094033 20-094041)
+# Each snapshot to capture, as "<label>=<source folder>". A label may hold a slash.
+captures=()
+if [[ -n "$run" ]]; then
+    for operation in "$run_snapshots"/*/; do
+        operation="$(basename "$operation")"
+        for side in before after; do
+            [[ -d "$run_snapshots/$operation/$side" ]] || { echo "$operation has no $side snapshot" >&2; exit 1; }
+            captures+=("$operation/$side=$run_snapshots/$operation/$side")
+        done
+    done
+    [[ ${#captures[@]} -gt 0 ]] || { echo "No <operation>/before and <operation>/after snapshots in $run_snapshots" >&2; exit 1; }
+    destination="$out/$run"
+else
+    # The snapshots of each operation's before and after.
+    for label in 20-before-apply-yo-test 21-after-apply-yo-test 22-after-apply-yo 15-093855 16-093926 \
+        17-093936 18-094000 19-094033 20-094041; do
+        captures+=("$label=$gate/snapshots/$label")
+    done
 
-# The queue golden: Skyve's SubscriptionTransfer.xml after unsubscribing one throwaway item
-# with no earlier file, laid into a copy of the snapshot it was written over.
-queue="$work/22-unsubscribe-queued"
-cp -R -c "$gate/snapshots/22-after-apply-yo" "$queue"
-cp -c "$transfer" "$queue/GameData/Skyve/SubscriptionTransfer.xml"
+    # The queue golden: Skyve's SubscriptionTransfer.xml after unsubscribing one throwaway item
+    # with no earlier file, laid into a copy of the snapshot it was written over.
+    queue="$work/22-unsubscribe-queued"
+    cp -R -c "$gate/snapshots/22-after-apply-yo" "$queue"
+    cp -c "$transfer" "$queue/GameData/Skyve/SubscriptionTransfer.xml"
+    captures+=("22-unsubscribe-queued=$queue")
+    destination="$out"
+fi
 
 arguments=(--placeholders)
 for id in "${items[@]}"; do arguments+=(--workshop-id "$id"); done
@@ -54,19 +91,20 @@ swift build --package-path "$repo/SkyveCore" --product capture-fixtures >/dev/nu
 tool="$(swift build --package-path "$repo/SkyveCore" --show-bin-path)/capture-fixtures"
 
 status=0
-for label in "${snapshots[@]}" 22-unsubscribe-queued; do
-    source="$gate/snapshots/$label"
-    [[ "$label" == 22-unsubscribe-queued ]] && source="$queue"
+for capture in "${captures[@]}"; do
+    label="${capture%%=*}"
+    source="${capture#*=}"
+    scratch="$work/capture-${label//\//-}"
     echo "==> $label"
-    "$tool" "${arguments[@]}" --snapshot "$source" --out "$work/$label-capture" || status=$?
+    "$tool" "${arguments[@]}" --snapshot "$source" --out "$scratch" || status=$?
     [[ $status -eq 0 ]] || { echo "capture of $label failed or found a leak"; exit 1; }
-    mkdir -p "$out/$label/Steam/steamapps/workshop"
-    mv "$work/$label-capture/GameData" "$out/$label/GameData"
-    mv "$work/$label-capture/Steam/steamapps/workshop/appworkshop_255710.acf" "$out/$label/Steam/steamapps/workshop/"
-    if [[ ! -d "$out/Packages" ]]; then
-        mkdir -p "$out/Packages"
-        mv "$work/$label-capture/Steam" "$out/Packages/Steam"
-    elif ! diff -r "$out/Packages/Steam" "$work/$label-capture/Steam" >/dev/null; then
+    mkdir -p "$destination/$label/Steam/steamapps/workshop"
+    mv "$scratch/GameData" "$destination/$label/GameData"
+    mv "$scratch/Steam/steamapps/workshop/appworkshop_255710.acf" "$destination/$label/Steam/steamapps/workshop/"
+    if [[ ! -d "$destination/Packages" ]]; then
+        mkdir -p "$destination/Packages"
+        mv "$scratch/Steam" "$destination/Packages/Steam"
+    elif ! diff -r "$destination/Packages/Steam" "$scratch/Steam" >/dev/null; then
         echo "the package tree differs for $label"; exit 1
     fi
 done

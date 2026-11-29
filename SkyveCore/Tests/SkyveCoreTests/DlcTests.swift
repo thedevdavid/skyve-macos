@@ -102,8 +102,34 @@ struct DlcExclusionTests {
         #expect(try Data(contentsOf: copy.url(Self.playset)) == playset)
     }
 
-    @Test("excluding a DLC writes the same DlcConfig.xml as Wine Skyve", .disabled("Pending: Wine Skyve's DlcConfig.xml after excluding a DLC in its DLC list"))
-    func matchesWineSkyveExclusionBytes() {}
+    /// The golden: Wine Skyve's `DlcConfig.xml` after the player excluded a DLC in its DLC list.
+    /// Skyve writes only that file and leaves the Current playset to its next automatic save,
+    /// so only `DlcConfig.xml` is compared; the DLCs to exclude are the ones Skyve added.
+    @Test(
+        "excluding a DLC writes the same DlcConfig.xml as Wine Skyve",
+        .disabled("Pending: Goldens/2026-11-29/dlc-exclude/{before,after}, Wine Skyve's DlcConfig.xml after excluding a DLC in its DLC list")
+    )
+    func matchesWineSkyveExclusionBytes() async throws {
+        let before = GoldenRun.files(of: "dlc-exclude/before", run: GoldenRun.operationsRun)
+        let skyve = GoldenRun.files(of: "dlc-exclude/after", run: GoldenRun.operationsRun)
+        let config = "Skyve/DlcConfig.xml"
+        #expect(skyve.keys.filter { skyve[$0] != before[$0] && !$0.hasPrefix("Skyve/Profiles/") } == [config])
+        let earlier = Self.removedDLCs(in: before[config])
+        let excluded = Self.removedDLCs(in: skyve[config]).filter { !earlier.contains($0) }
+        #expect(!excluded.isEmpty)
+
+        let run = try GoldenRun(before: "dlc-exclude/before", run: GoldenRun.operationsRun)
+        _ = try await run.core().setDLCsExcluded(excluded, true)
+
+        #expect(run.files()[config] == skyve[config])
+    }
+
+    /// The ids in a `DlcConfig.xml`'s removed list, in file order.
+    static func removedDLCs(in file: Data?) -> [UInt32] {
+        let text = file.map { String(decoding: $0, as: UTF8.self) } ?? ""
+        guard let list = text.firstMatch(of: /(?s)<RemovedDLCs>(.*?)<\/RemovedDLCs>/)?.output.1 else { return [] }
+        return list.matches(of: /<unsignedInt>(\d+)<\/unsignedInt>/).compactMap { UInt32($0.output.1) }
+    }
 }
 
 /// Answers the store's `appdetails` with a body per app id, and `success: false` for others.
