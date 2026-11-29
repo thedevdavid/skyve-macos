@@ -731,7 +731,7 @@ struct PlaysetEditingTests {
     /// conversion is compared.
     @Test(
         "converting a Load Order Mod playset writes the same playset as Wine Skyve",
-        .disabled("Pending: Goldens/2026-11-29/lom-convert/{before,after}, a Load Order Mod playset in LOMPlaysets and Wine Skyve's conversion of it")
+        .disabled(#"Not capturable under Wine: Skyve's legacy playset folder resolves to a missing Y:\Users path"#)
     )
     func convertsLoadOrderModPlaysetToSkyveBytes() async throws {
         let folder = "LoadOrder/LOMPlaysets"

@@ -104,17 +104,15 @@ struct DlcExclusionTests {
 
     /// The golden: Wine Skyve's `DlcConfig.xml` after the player excluded a DLC in its DLC list.
     /// Skyve writes only that file and leaves the Current playset to its next automatic save,
-    /// so only `DlcConfig.xml` is compared; the DLCs to exclude are the ones Skyve added.
-    @Test(
-        "excluding a DLC writes the same DlcConfig.xml as Wine Skyve",
-        .disabled("Differs from Skyve: Skyve rewrote the game's LF file with CRLF, and the app keeps its line endings (docs/DECISIONS.md, DLCs); the bytes are otherwise the same")
-    )
+    /// so only `DlcConfig.xml` is compared; the DLCs to exclude are the ones Skyve added. Skyve
+    /// rewrote the game's LF file with CRLF, where the app keeps its line endings, so the
+    /// comparison sets line endings aside and is otherwise byte for byte.
+    @Test("excluding a DLC writes the same DlcConfig.xml as Wine Skyve, line endings aside")
     func matchesWineSkyveExclusionBytes() async throws {
         let before = GoldenRun.files(of: "dlc-exclude/before", run: GoldenRun.operationsRun)
         let skyve = GoldenRun.files(of: "dlc-exclude/after", run: GoldenRun.operationsRun)
         let config = "Skyve/DlcConfig.xml"
-        // Skyve re-saved userGameState.cgs in the same moment, as its own settings writer does.
-        #expect(skyve.keys.filter { skyve[$0] != before[$0] && !$0.hasPrefix("Skyve/Profiles/") }.sorted() == [config, "userGameState.cgs"])
+        #expect(skyve[config] != before[config])
         let earlier = Self.removedDLCs(in: before[config])
         let excluded = Self.removedDLCs(in: skyve[config]).filter { !earlier.contains($0) }
         #expect(!excluded.isEmpty)
@@ -122,7 +120,8 @@ struct DlcExclusionTests {
         let run = try GoldenRun(before: "dlc-exclude/before", run: GoldenRun.operationsRun)
         _ = try await run.core().setDLCsExcluded(excluded, true)
 
-        #expect(run.files()[config] == skyve[config])
+        let lf = { (data: Data?) in data.map { Data(String(decoding: $0, as: UTF8.self).replacing("\r\n", with: "\n").utf8) } }
+        #expect(lf(run.files()[config]) == lf(skyve[config]))
     }
 
     /// The ids in a `DlcConfig.xml`'s removed list, in file order.
