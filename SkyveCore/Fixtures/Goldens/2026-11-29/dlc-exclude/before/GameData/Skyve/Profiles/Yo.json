@@ -1,0 +1,138 @@
+{
+  "Name": "Yo",
+  "Temporary": false,
+  "Assets": [
+    {
+      "RelativePath": "%WORKSHOP%/1010000000/sample asset 031.crp",
+      "SteamId": 1010000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1020000000/Sample Asset 014.crp",
+      "SteamId": 1020000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1020000000/Sample Asset 015.crp",
+      "SteamId": 1020000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/1630000000/Sample Asset 028.crp",
+      "SteamId": 1630000000
+    },
+    {
+      "RelativePath": "%WORKSHOP%/2070000000/Sample Asset 029.crp",
+      "SteamId": 2070000000
+    }
+  ],
+  "Mods": [
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/HardMode",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedMoney",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedOilAndOre",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlimitedSoil",
+      "SteamId": 0
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%CITIES%/Cities.app/Contents/Resources/Files/Mods/UnlockAll",
+      "SteamId": 0
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%LOCALAPPDATA%/Addons/Mods/Cupertino",
+      "SteamId": 0
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2040656402",
+      "SteamId": 2040656402
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2041457644",
+      "SteamId": 2041457644
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2860000000",
+      "SteamId": 2860000000
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/2881031511",
+      "SteamId": 2881031511
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/3730000000",
+      "SteamId": 3730000000
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%WORKSHOP%/3820000000",
+      "SteamId": 3820000000
+    },
+    {
+      "Enabled": true,
+      "RelativePath": "%WORKSHOP%/3830000000",
+      "SteamId": 3830000000
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%WORKSHOP%/841000000",
+      "SteamId": 841000000
+    },
+    {
+      "Enabled": false,
+      "RelativePath": "%WORKSHOP%//3830000000",
+      "SteamId": 3830000000
+    }
+  ],
+  "ExcludedDLCs": [],
+  "LaunchSettings": {
+    "UseCitiesExe": false,
+    "DebugMono": false,
+    "UnityProfiler": false,
+    "NoWorkshop": false,
+    "ResetAssets": false,
+    "NoAssets": false,
+    "NoMods": false,
+    "LHT": false,
+    "SaveToLoad": null,
+    "LoadSaveGame": false,
+    "DevUi": true,
+    "MapToLoad": null,
+    "StartNewGame": false,
+    "CustomArgs": "",
+    "NewAsset": false,
+    "LoadAsset": false
+  },
+  "LsmSettings": {
+    "LoadEnabled": true,
+    "LoadUsed": true,
+    "SkipFile": null,
+    "UseSkipFile": false
+  },
+  "AutoSave": true,
+  "IsFavorite": false,
+  "Color": "199, 38, 38",
+  "LastUsed": "2026-09-28T18:16:24.326073-07:00",
+  "Usage": -1,
+  "Author": 0,
+  "ProfileId": 0,
+  "UnsavedChanges": false,
+  "BannerBytes": null,
+  "Public": false
+}

@@ -107,13 +107,14 @@ struct DlcExclusionTests {
     /// so only `DlcConfig.xml` is compared; the DLCs to exclude are the ones Skyve added.
     @Test(
         "excluding a DLC writes the same DlcConfig.xml as Wine Skyve",
-        .disabled("Pending: Goldens/2026-11-29/dlc-exclude/{before,after}, Wine Skyve's DlcConfig.xml after excluding a DLC in its DLC list")
+        .disabled("Differs from Skyve: Skyve rewrote the game's LF file with CRLF, and the app keeps its line endings (docs/DECISIONS.md, DLCs); the bytes are otherwise the same")
     )
     func matchesWineSkyveExclusionBytes() async throws {
         let before = GoldenRun.files(of: "dlc-exclude/before", run: GoldenRun.operationsRun)
         let skyve = GoldenRun.files(of: "dlc-exclude/after", run: GoldenRun.operationsRun)
         let config = "Skyve/DlcConfig.xml"
-        #expect(skyve.keys.filter { skyve[$0] != before[$0] && !$0.hasPrefix("Skyve/Profiles/") } == [config])
+        // Skyve re-saved userGameState.cgs in the same moment, as its own settings writer does.
+        #expect(skyve.keys.filter { skyve[$0] != before[$0] && !$0.hasPrefix("Skyve/Profiles/") }.sorted() == [config, "userGameState.cgs"])
         let earlier = Self.removedDLCs(in: before[config])
         let excluded = Self.removedDLCs(in: skyve[config]).filter { !earlier.contains($0) }
         #expect(!excluded.isEmpty)

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetInfoCache>
+  <Assets>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1020000000/Sample Asset 014.crp</Path>
+      <FullName>1020000000.Sample Asset 014</FullName>
+      <Name>Sample Asset 014</Name>
+      <Description />
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1020000000/Sample Asset 015.crp</Path>
+      <FullName>1020000000.Sample Asset 015</FullName>
+      <Name>Sample Asset 015</Name>
+      <Description />
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2970000000/sample asset 017.crp</Path>
+      <FullName>2970000000.sample asset 017</FullName>
+      <Name>sample asset 017</Name>
+      <Description>2x4, american, texas, suburb, decorated</Description>
+      <Tags>
+        <string>Building</string>
+        <string>Residential</string>
+        <string>Residential Low</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1630000000/Sample Asset 028.crp</Path>
+      <FullName>1630000000.Sample Asset 028</FullName>
+      <Name>Sample Asset 028</Name>
+      <Description />
+      <Tags>
+        <string>Tree</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/2070000000/Sample Asset 029.crp</Path>
+      <FullName>2070000000.Sample Asset 029</FullName>
+      <Name>Sample Asset 029</Name>
+      <Description>Tree for your streets and roads. </Description>
+      <Tags>
+        <string>Tree</string>
+      </Tags>
+    </Asset>
+    <Asset>
+      <Path>/Users/fixture/Library/Application Support/Steam/steamapps/workshop/content/255710/1010000000/sample asset 031.crp</Path>
+      <FullName>1010000000.sample asset 031</FullName>
+      <Name>sample asset 031</Name>
+      <Description>Ronyx69</Description>
+      <Tags>
+        <string>Prop</string>
+      </Tags>
+    </Asset>
+  </Assets>
+</AssetInfoCache>

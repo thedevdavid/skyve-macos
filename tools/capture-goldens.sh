@@ -9,10 +9,13 @@
 # ~/Documents/skyve-macos-gate) holds snapshots/<label>/ from snap.sh and transfer/<file>.xml.
 #
 # The second form captures a later run, named after its date, from a folder holding one
-# <operation>/before/ and <operation>/after/ snapshot per operation (each with GameData/ and
-# appworkshop_255710.acf, as snap.sh writes them), into <out>/<name>/, the layout of
-# SkyveCore/Fixtures/Goldens/<name>/. The operations the tests expect are dlc-exclude,
-# simple-mode-launch and lom-convert.
+# <operation>/before/ and <operation>/after/ snapshot per operation, into <out>/<name>/, the
+# layout of
+# SkyveCore/Fixtures/Goldens/<name>/. Each snapshot is a copy (or symbolic link) of one of
+# snap.sh's snapshots/<label>/ folders, holding the Game data folder as Cities_Skylines/; one
+# holding GameData/ and appworkshop_255710.acf instead is taken as it is. snap.sh keeps no
+# Workshop record, so the live one is copied for those. The operations the tests expect are
+# dlc-exclude, simple-mode-launch and lom-convert.
 #
 # The goldens' item set is private and never committed: the script sources
 # ${SKYVE_GOLDENS_SET:-<gate folder>/goldens-set.sh}, which defines the bash array `items`
@@ -62,8 +65,17 @@ if [[ -n "$run" ]]; then
     for operation in "$run_snapshots"/*/; do
         operation="$(basename "$operation")"
         for side in before after; do
-            [[ -d "$run_snapshots/$operation/$side" ]] || { echo "$operation has no $side snapshot" >&2; exit 1; }
-            captures+=("$operation/$side=$run_snapshots/$operation/$side")
+            snapshot="$run_snapshots/$operation/$side"
+            [[ -d "$snapshot" ]] || { echo "$operation has no $side snapshot" >&2; exit 1; }
+            if [[ -d "$snapshot/Cities_Skylines" && ! -d "$snapshot/GameData" ]]; then
+                # snap.sh's layout: staged as a clone, with the live Workshop record.
+                staged="$work/snapshot-$operation-$side"
+                mkdir -p "$staged"
+                cp -R -c "$snapshot/Cities_Skylines/" "$staged/GameData"
+                cp -c "$HOME/Library/Application Support/Steam/steamapps/workshop/appworkshop_255710.acf" "$staged/"
+                snapshot="$staged"
+            fi
+            captures+=("$operation/$side=$snapshot")
         done
     done
     [[ ${#captures[@]} -gt 0 ]] || { echo "No <operation>/before and <operation>/after snapshots in $run_snapshots" >&2; exit 1; }

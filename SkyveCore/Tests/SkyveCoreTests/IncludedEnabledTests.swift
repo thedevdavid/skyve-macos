@@ -87,8 +87,7 @@ struct IncludedEnabledTests {
     /// AdvancedIncludeEnable off, every mod's flag set to whether it is included, before the
     /// game started. Skyve's launch writes nothing else in the Game data folder.
     @Test(
-        "a launch in simple mode writes the same userGameState.cgs as Wine Skyve",
-        .disabled("Pending: Goldens/2026-11-29/simple-mode-launch/{before,after}, Wine Skyve's userGameState.cgs after a launch with AdvancedIncludeEnable off")
+        "a launch in simple mode writes the same userGameState.cgs as Wine Skyve"
     )
     func matchesWineSkyveLaunchBytes() async throws {
         let before = GoldenRun.files(of: "simple-mode-launch/before", run: GoldenRun.operationsRun)
