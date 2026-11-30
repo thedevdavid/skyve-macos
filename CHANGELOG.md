@@ -2,6 +2,14 @@
 
 All notable changes to skyve-macos. Versions follow the app's version and build number.
 
+## 0.1.0 (4) – 2026-11-29
+
+- Toolbar items show their names next to their icons, and the Compatibility report has a right-click menu for its selection.
+- Dashboard and Utilities use two columns on wide windows.
+- ⌘R refreshes Logs and Utilities through View › Refresh.
+- Playset names match without regard to case everywhere, as in Skyve.
+- Releases publish the update feed and the GitHub release safely, and can finish a half-done publish.
+
 ## 0.1.0 (3) – 2026-11-29
 
 The first public release.
