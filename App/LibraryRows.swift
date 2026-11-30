@@ -45,6 +45,14 @@ nonisolated protocol LibraryRow: Identifiable, Equatable, Sendable {
     static var hasEnabledFlag: Bool { get }
 }
 
+extension Sequence where Element: LibraryRow {
+    /// The rows' **Workshop ids**, each once, in the rows' order.
+    nonisolated var workshopIDs: [WorkshopID] {
+        var seen: Set<WorkshopID> = []
+        return compactMap(\.workshopID).filter { seen.insert($0).inserted }
+    }
+}
+
 nonisolated extension LibraryRow {
     /// What the search box matches: the ``searchKey`` and the author's name, as in Skyve.
     var searchableText: String {
