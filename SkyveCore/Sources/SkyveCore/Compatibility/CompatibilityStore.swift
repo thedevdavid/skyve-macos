@@ -64,7 +64,7 @@ struct CompatibilityStore {
     /// Copies the newest catalogue, and the Steam caches beside it, into `Snapshot/`. The old
     /// snapshot stays until the new one is complete.
     func importSnapshot(from bottles: URL?, now: Date, gate: WriteGate) throws(CompatibilityImportError) -> CompatibilitySnapshot {
-        guard let folder, let snapshotFolder else { throw .noAppStorage }
+        guard let snapshotFolder else { throw .noAppStorage }
         guard let (source, modified) = Self.catalogueFolders(in: bottles).first else { throw .noWineSkyveCatalogue }
 
         let catalogueData: Data
@@ -83,23 +83,14 @@ struct CompatibilityStore {
             packageCount: catalogue.packages.count
         )
 
-        let staging = folder.appending(path: ".Snapshot-\(UUID().uuidString)", directoryHint: .isDirectory)
+        var files: [String: Data] = [:]
+        for file in WineSkyveFolder.CompatibilityFile.allCases {
+            files[file.rawValue] = file == .catalogue ? catalogueData : try? Data(contentsOf: source.file(file))
+        }
         do {
-            try gate.authorizeAppStorageWrite(to: staging, in: storage)
-            try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
-            for file in WineSkyveFolder.CompatibilityFile.allCases {
-                let data = file == .catalogue ? catalogueData : try? Data(contentsOf: source.file(file))
-                try data?.write(to: staging.appending(path: file.rawValue))
-            }
-            try Self.encoder.encode(snapshot).write(to: staging.appending(path: Self.importRecord))
-            try gate.authorizeAppStorageWrite(to: snapshotFolder, in: storage)
-            if FileManager.default.fileExists(atPath: snapshotFolder.path(percentEncoded: false)) {
-                _ = try FileManager.default.replaceItemAt(snapshotFolder, withItemAt: staging)
-            } else {
-                try FileManager.default.moveItem(at: staging, to: snapshotFolder)
-            }
+            files[Self.importRecord] = try Self.encoder.encode(snapshot)
+            try gate.replaceAppStorageFolder(files, at: snapshotFolder, in: storage)
         } catch {
-            try? gate.removeFromAppStorage(staging, in: storage)
             throw .writeFailed("\(error)")
         }
         return snapshot

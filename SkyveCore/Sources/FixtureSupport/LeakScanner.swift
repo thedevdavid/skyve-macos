@@ -32,7 +32,8 @@ public struct Leak: Sendable, Equatable, CustomStringConvertible {
 /// username, Steam ids, Steam account ids, Paradox account entries and, when given their
 /// digests, retired items.
 ///
-/// Files are read as bytes and decoded as UTF-8, so binary files are scanned too.
+/// Files are read as bytes and decoded as UTF-8, UTF-16LE and, when they aren't UTF-8, Latin-1,
+/// so binary files, such as .NET assemblies, are scanned too.
 public struct LeakScanner: Sendable {
     public var currentUsername: String
     /// Real 32-bit Steam account ids, such as those the capture read from the live Workshop
@@ -62,9 +63,37 @@ public struct LeakScanner: Sendable {
         return leaks
     }
 
-    /// Scans one file's bytes.
+    /// Scans one file's bytes, decoded as UTF-8, as UTF-16LE (how .NET assemblies store their
+    /// user strings) at both byte alignments, and as Latin-1 when they aren't valid UTF-8. A
+    /// leak another decoding already found is listed once.
     public func leaks(in data: Data, file: String) -> [Leak] {
-        let text = String(decoding: data, as: UTF8.self)
+        var leaks = self.leaks(inText: String(decoding: data, as: UTF8.self), file: file)
+        var others = [Self.utf16LittleEndian(data), Self.utf16LittleEndian(data.dropFirst())]
+        if String(data: data, encoding: .utf8) == nil, let latin1 = String(data: data, encoding: .isoLatin1) {
+            others.append(latin1)
+        }
+        for text in others {
+            for leak in self.leaks(inText: text, file: file) where !leaks.contains(leak) {
+                leaks.append(leak)
+            }
+        }
+        return leaks
+    }
+
+    /// The bytes read as UTF-16 code units, low byte first; an odd last byte is left out. Only
+    /// printable Latin-1 units are kept, and every other one reads as a space: in a .NET
+    /// assembly's user strings, a string's length and terminal bytes pair with its neighbours'
+    /// into arbitrary units, often letters, which would otherwise join a name to the next one.
+    private static func utf16LittleEndian(_ data: Data) -> String {
+        let bytes = Array(data)
+        let units = stride(from: 0, to: bytes.count - 1, by: 2).map { index -> UInt16 in
+            let unit = UInt16(bytes[index]) | UInt16(bytes[index + 1]) << 8
+            return (0x20...0x7E).contains(unit) || (0xA0...0xFF).contains(unit) ? unit : 0x20
+        }
+        return String(decoding: units, as: UTF16.self)
+    }
+
+    private func leaks(inText text: String, file: String) -> [Leak] {
         var leaks: [Leak] = []
 
         let homePath = /[\/\\]+users[\/\\]+(?!fixture(?![\w.-]))[^\/\\\s"'<]+/.ignoresCase()
