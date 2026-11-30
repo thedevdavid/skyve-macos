@@ -55,6 +55,7 @@ struct UtilitiesView: View {
         model.reloadAll()
         isAskingSteam = true
         defer { isAskingSteam = false }
+        await CupertinoModel.shared(for: model.core).reload()
         await workshop.refresh()
         await model.compatibility.rebuild()
     }

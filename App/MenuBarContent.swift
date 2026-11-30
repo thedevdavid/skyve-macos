@@ -25,7 +25,7 @@ struct MenuBarContent: View {
             Text(heldSwitch)
         }
         Text(running)
-        if let cupertino = model.cupertino, cupertino.report != .notFound {
+        if let cupertino = CupertinoModel.shared(for: model.core).cupertino, cupertino.report != .notFound {
             Text(cupertino.summary)
         }
         Divider()

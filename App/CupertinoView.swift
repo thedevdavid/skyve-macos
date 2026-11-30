@@ -5,15 +5,13 @@ import SwiftUI
 /// The **Cupertino report** from Cupertino's last game session: its fixes, the warnings, the
 /// mod advisories and the checks that passed.
 ///
-/// It reads the report when shown, then again each time ``Core/changes()`` reports
-/// ``Change/cupertino``.
+/// ``CupertinoModel`` keeps the report current, for the menu bar too.
 struct CupertinoView: View {
     let model: AppModel
-    @State private var cupertino: Cupertino?
 
     var body: some View {
         Group {
-            if let cupertino {
+            if let cupertino = CupertinoModel.shared(for: model.core).cupertino {
                 switch cupertino.report {
                 case .report(let report):
                     CupertinoReportForm(report: report, summary: cupertino.summary)
@@ -33,18 +31,6 @@ struct CupertinoView: View {
             }
         }
         .navigationTitle("Cupertino")
-        .task { await follow(model.core) }
-    }
-
-    /// Reads the report, then rereads it on each change to it, until the view goes away.
-    private func follow(_ core: Core) async {
-        // Subscribe before the first read, so a change during it is not missed.
-        let changes = core.changes()
-        cupertino = await core.cupertino()
-        for await batch in changes where batch.contains(.cupertino) || batch.contains(.rescanAll) {
-            let fresh = await core.cupertino()
-            if fresh != cupertino { cupertino = fresh }
-        }
     }
 }
 
