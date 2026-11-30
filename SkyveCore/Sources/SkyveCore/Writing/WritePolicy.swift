@@ -1,4 +1,3 @@
-import Foundation
 import Synchronization
 
 /// Whether the ``WriteGate`` may write the game's and Skyve's files at all.
@@ -19,7 +18,7 @@ public enum WritePolicy: Sendable, Equatable {
 /// reaches every model at once, and the coexistence state is looked at again.
 final class WritePolicySwitch: Sendable {
     private let policy: Mutex<WritePolicy>
-    private let listeners = Mutex<[UUID: AsyncStream<Void>.Continuation]>([:])
+    private let listeners = ChangeListeners()
 
     init(_ policy: WritePolicy) {
         self.policy = Mutex(policy)
@@ -33,19 +32,11 @@ final class WritePolicySwitch: Sendable {
             return policy != new
         }
         guard changed else { return }
-        for continuation in listeners.withLock({ Array($0.values) }) {
-            continuation.yield()
-        }
+        listeners.notify()
     }
 
     /// A stream that yields each time the policy changes, from the moment of this call.
     func changes() -> AsyncStream<Void> {
-        let (stream, continuation) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
-        let id = UUID()
-        listeners.withLock { $0[id] = continuation }
-        continuation.onTermination = { [weak self] _ in
-            _ = self?.listeners.withLock { $0.removeValue(forKey: id) }
-        }
-        return stream
+        listeners.stream()
     }
 }

@@ -13,7 +13,7 @@ struct WriteGate: Sendable {
     let policySwitch: WritePolicySwitch
     /// Tells ``Core/pendingApplyUpdates()`` that ``Core/apply(playsetNamed:now:timeZone:)`` recorded or
     /// cleared the **Pending apply**. Every copy of one core shares it.
-    let pendingApplyRecordChanges = PendingApplyRecordChanges()
+    let pendingApplyRecordChanges = ChangeListeners()
     /// The one coexistence pipeline every ``Core/coexistenceUpdates()`` stream shares, so the
     /// app watches the Skyve folder and the processes once. Every copy of one core shares it.
     let coexistenceBroadcast = CoexistenceBroadcast()

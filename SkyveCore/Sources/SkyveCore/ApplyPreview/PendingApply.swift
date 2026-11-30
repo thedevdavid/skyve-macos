@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// An **Apply** asked for while the game or Skyve.exe was running. It is kept in the app's own
 /// storage and nothing game-side is written until both have quit.
@@ -72,28 +71,4 @@ struct PendingApplyStore {
         decoder.dateDecodingStrategy = .iso8601
         return decoder
     }()
-}
-
-/// Tells every ``Core/pendingApplyUpdates()`` stream of one core that the record changed. The
-/// ``WriteGate`` holds the one instance.
-/// Only this process writes the record, so no file watching is needed.
-final class PendingApplyRecordChanges: Sendable {
-    private let listeners = Mutex<[UUID: AsyncStream<Void>.Continuation]>([:])
-
-    /// A stream that yields each time the record changes, from the moment of this call.
-    func stream() -> AsyncStream<Void> {
-        let (stream, continuation) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
-        let id = UUID()
-        listeners.withLock { $0[id] = continuation }
-        continuation.onTermination = { [weak self] _ in
-            _ = self?.listeners.withLock { $0.removeValue(forKey: id) }
-        }
-        return stream
-    }
-
-    func notify() {
-        for continuation in listeners.withLock({ Array($0.values) }) {
-            continuation.yield()
-        }
-    }
 }
