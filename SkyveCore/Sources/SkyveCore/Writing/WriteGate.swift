@@ -124,6 +124,31 @@ struct WriteGate: Sendable {
         try data.write(to: file, options: .atomic)
     }
 
+    /// Replaces `folder` in the app's own storage folder, `storage`, with one holding exactly
+    /// `files` (file names and their bytes), after ``authorizeAppStorageWrite(to:in:)``. The new
+    /// folder is staged beside it and swapped in whole, so the old one stays until the new one
+    /// is complete; a failure removes the staged folder and leaves the old one.
+    func replaceAppStorageFolder(_ files: [String: Data], at folder: URL, in storage: URL?) throws {
+        let staging = folder.deletingLastPathComponent()
+            .appending(path: ".\(folder.lastPathComponent)-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try authorizeAppStorageWrite(to: folder, in: storage)
+        try authorizeAppStorageWrite(to: staging, in: storage)
+        do {
+            try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
+            for (name, data) in files {
+                try data.write(to: staging.appending(path: name))
+            }
+            if FileManager.default.fileExists(atPath: Self.path(folder)) {
+                _ = try FileManager.default.replaceItemAt(folder, withItemAt: staging)
+            } else {
+                try FileManager.default.moveItem(at: staging, to: folder)
+            }
+        } catch {
+            try? removeFromAppStorage(staging, in: storage)
+            throw error
+        }
+    }
+
     /// Writes `value` as JSON to `file` in the app's own storage folder, as
     /// ``writeToAppStorage(_:at:in:)`` does, pretty-printed with sorted keys unless the store
     /// asks otherwise.
