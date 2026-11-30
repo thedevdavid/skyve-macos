@@ -114,6 +114,12 @@ struct CompatibilityView: View {
                     .frame(maxWidth: .infinity)
             }
         }
+        // The right-clicked items' packages, as the Actions menu's first section.
+        .contextMenu(forSelectionType: CompatibilityItem.ID.self) { ids in
+            if let items = model.listing?.selectedItems(ids), !items.isEmpty {
+                CompatibilityPackageActions(model: model, refusal: refusal, items: items, isSelection: true) { bulkRequest = $0 }
+            }
+        }
         .focusedSceneValue(\.compatibilitySortOrder, $model.filter.sortOrder)
         .copyable(Clipboard.payload(model.listing?.selectedItems(model.selection).map { "\($0.packageName): \($0.message)" } ?? []))
         .navigationSubtitle(subtitle)
