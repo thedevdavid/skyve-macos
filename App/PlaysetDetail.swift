@@ -99,9 +99,9 @@ private struct PlaysetContentsView: View {
         VSplitView {
             Table(mods, sortOrder: $modSortOrder) {
                 TableColumn("Included", value: \.includedSortKey) { entry in
-                    EditToggle(label: "Include \(entry.name)", isOn: entry.isIncluded, edit: { _ in entry.includedEdit(keepingEnabledApart: keepsApart) }, run: run)
-                        .disabled(!access.isAllowed || entry.includedEdit(keepingEnabledApart: keepsApart) == nil)
-                        .help(access.help(otherwise: "Whether the playset includes it"))
+                    let edit = entry.includedEdit(keepingEnabledApart: keepsApart)
+                    EditToggle(label: "Include \(entry.name)", isOn: entry.isIncluded, isDisabled: !access.isAllowed || edit == nil,
+                               help: access.help(otherwise: "Whether the playset includes it")) { _ in if let edit { run(edit) } }
                 }
                 .width(min: 56, ideal: 60)
                 TableColumn("Mod (\(mods.count { $0.isIncluded }) of \(mods.count))", value: \.name, comparator: .localizedStandard) { entry in
@@ -110,9 +110,8 @@ private struct PlaysetContentsView: View {
                 }
                 if keepsApart {
                     TableColumn("Enabled", value: \.enabledSortKey) { entry in
-                        EditToggle(label: "Enable \(entry.name)", isOn: entry.isEnabled, edit: { isOn in entry.package.map { .setModEnabled($0, isOn) } }, run: run)
-                            .disabled(!access.isAllowed || !entry.isIncluded || entry.package == nil)
-                            .help(access.help(otherwise: "Whether the game loads it"))
+                        EditToggle(label: "Enable \(entry.name)", isOn: entry.isEnabled, isDisabled: !access.isAllowed || !entry.isIncluded || entry.package == nil,
+                                   help: access.help(otherwise: "Whether the game loads it")) { isOn in if let package = entry.package { run(.setModEnabled(package, isOn)) } }
                     }
                     .width(min: 56, ideal: 60)
                 }
@@ -123,9 +122,8 @@ private struct PlaysetContentsView: View {
             .frame(minHeight: 120)
             Table(assets, sortOrder: $assetSortOrder) {
                 TableColumn("Included", value: \.includedSortKey) { entry in
-                    EditToggle(label: "Include \(entry.name)", isOn: entry.isIncluded, edit: { _ in entry.includedEdit }, run: run)
-                        .disabled(!access.isAllowed)
-                        .help(access.help(otherwise: "Whether the playset includes it"))
+                    EditToggle(label: "Include \(entry.name)", isOn: entry.isIncluded, isDisabled: !access.isAllowed,
+                               help: access.help(otherwise: "Whether the playset includes it")) { _ in run(entry.includedEdit) }
                 }
                 .width(min: 56, ideal: 60)
                 TableColumn("Asset (\(assets.count { $0.isIncluded }) of \(assets.count))", value: \.name, comparator: .localizedStandard) { entry in
@@ -158,22 +156,6 @@ private struct PlaysetContentsView: View {
 
     private func run(_ edit: PlaysetEdit) {
         Task { await editing.edit(playset.name, [edit]) }
-    }
-}
-
-/// A table cell's checkbox whose change is one playset edit.
-private struct EditToggle: View {
-    let label: String
-    let isOn: Bool
-    let edit: (Bool) -> PlaysetEdit?
-    let run: (PlaysetEdit) -> Void
-
-    var body: some View {
-        Toggle(label, isOn: Binding { isOn } set: { newValue in
-            if let edit = edit(newValue) { run(edit) }
-        })
-        .labelsHidden()
-        .toggleStyle(.checkbox)
     }
 }
 

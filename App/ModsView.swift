@@ -67,7 +67,7 @@ private struct ModsTable: View {
         let context = context
         let keepsApart = keepsApart
         TableColumn("Included", value: \.includedSortKey) { (row: ModRow) in
-            LibraryEditToggle(label: "Include \(row.name)", isOn: row.isIncluded, isLocked: row.isRequired, context: context) {
+            EditToggle(label: "Include \(row.name)", isOn: row.isIncluded, isLocked: row.isRequired, context: context) {
                 row.includedEdits($0, keepingEnabledApart: keepsApart, linkingModAssets: linksModAssets)
             }
         }
@@ -75,7 +75,7 @@ private struct ModsTable: View {
         .customizationID("included")
         if keepsApart {
             TableColumn("Enabled", value: \.enabledSortKey) { (row: ModRow) in
-                LibraryEditToggle(label: "Enable \(row.name)", isOn: row.isEnabled, isLocked: row.isRequired, context: context) {
+                EditToggle(label: "Enable \(row.name)", isOn: row.isEnabled, isLocked: row.isRequired, context: context) {
                     row.enabledEdit($0).map { [$0] } ?? []
                 }
                     .disabled(!row.isIncluded)
