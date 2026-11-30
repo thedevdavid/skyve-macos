@@ -251,7 +251,7 @@ struct PlaysetEditingTests {
         #expect(preview.files.filter { $0.file != .currentPlayset }.allSatisfy { $0.write == .unchanged })
     }
 
-    @Test("refuses to create, duplicate or rename onto a taken name, compared ignoring case, even an unreadable playset's, and writes nothing")
+    @Test("refuses to create, duplicate or rename onto a taken name, compared ignoring case, even an unreadable playset's, or to create one whose name can't be a file name, and writes nothing")
     func refusesTakenName() async throws {
         let copy = try EditingCopy()
         try copy.fixtures.write("{ not json", to: "GameData/\(Self.profiles)/Broken.json")
@@ -263,16 +263,11 @@ struct PlaysetEditingTests {
         await #expect(throws: PlaysetEditFailure.nameTaken("YO-TEST")) { try await core.duplicatePlayset(named: "Yo", as: "YO-TEST") }
         await #expect(throws: PlaysetEditFailure.nameTaken("yo")) { try await core.renamePlayset(named: "Yo-test", to: "yo") }
         await #expect(throws: PlaysetEditFailure.nameTaken("YO-TEST")) { try await core.renamePlayset(named: "Yo-test", to: "YO-TEST") }
+        for name in ["", "  ", "a/b", "a:b", ".hidden", "tab\there"] {
+            await #expect(throws: PlaysetEditFailure.invalidName(name)) { try await core.createPlayset(named: name, from: .empty) }
+        }
         #expect(try copy.files() == before)
     }
-
-    @Test("refuses a playset name that can't be a file name", arguments: ["", "  ", "a/b", "a:b", ".hidden", "tab\there"])
-    func createRefusesInvalidName(name: String) async throws {
-        let copy = try EditingCopy()
-        await #expect(throws: PlaysetEditFailure.invalidName(name)) { try await copy.core().createPlayset(named: name, from: .empty) }
-    }
-
-    // MARK: Duplicate
 
     // MARK: Rename
 
@@ -290,18 +285,6 @@ struct PlaysetEditingTests {
         #expect(playsets.currentPlaysetName == "Main")
         #expect(playsets.current?.name == "Main")
         #expect(try copy.fixtures.read("GameData/Skyve/CurrentPlayset") == "Main")
-    }
-
-    @Test("when Skyve.exe starts during a rename of the Current playset, nothing is renamed or rewritten", arguments: [1, 2])
-    func renameStoppedBySkyveChangesNothing(readsBeforeSkyve: Int) async throws {
-        let copy = try EditingCopy()
-        let probe = FakeProcessProbe()
-        let before = try copy.files()
-        probe.start(skyve: true, afterReads: readsBeforeSkyve)
-        await #expect(throws: PlaysetEditFailure.write(.refused(.skyveRunning))) {
-            try await copy.core(probe).renamePlayset(named: "Yo", to: "Main")
-        }
-        #expect(try copy.files() == before)
     }
 
     @Test("renaming strips the characters a file name can't hold, as Skyve does, and returns the name the playset got")
@@ -371,17 +354,6 @@ struct PlaysetEditingTests {
         await #expect(throws: PlaysetEditFailure.inTroubleshootingSession("Yo")) { try await copy.core().renamePlayset(named: "Yo", to: "Main") }
         #expect(trash.moved.isEmpty)
         _ = try await copy.core().deletePlayset(named: "Yo-test", trash: trash)
-    }
-
-    @Test("when Skyve.exe starts while the Current playset is deleted, the playset is still there", arguments: [1, 2, 3])
-    func deleteOfCurrentStoppedBySkyveKeepsPlayset(readsBeforeSkyve: Int) async throws {
-        let copy = try EditingCopy()
-        let probe = FakeProcessProbe()
-        probe.start(skyve: true, afterReads: readsBeforeSkyve)
-        let trash = try FakeTrash()
-        _ = try? await copy.core(probe).deletePlayset(named: "Yo", trash: trash)
-        #expect(!trash.moved.map(\.lastPathComponent).contains("Yo.json"))
-        #expect(await copy.playset("Yo") != nil)
     }
 
     // MARK: Edit
@@ -617,18 +589,6 @@ struct PlaysetEditingTests {
         for playset in await copy.playsets().playsets { #expect(playset.mods.contains { $0.package == required.id }) }
     }
 
-    @Test("when Skyve.exe starts while every playset is being changed, none is", arguments: [1, 2])
-    func everyPlaysetStoppedBySkyveChangesNothing(readsBeforeSkyve: Int) async throws {
-        let copy = try EditingCopy()
-        let probe = FakeProcessProbe()
-        let before = try copy.files()
-        probe.start(skyve: true, afterReads: readsBeforeSkyve)
-        await #expect(throws: PlaysetEditFailure.write(.refused(.skyveRunning))) {
-            try await copy.core(probe).editEveryPlayset([.setPackageIncluded(Self.errorMod, true)])
-        }
-        #expect(try copy.files() == before)
-    }
-
     // MARK: Load Order Mod playsets
 
     /// A Load Order Mod playset as its `XmlSerializer` writes one, with Windows separators.
@@ -694,23 +654,6 @@ struct PlaysetEditingTests {
         #expect(await copy.playset("Broken") == nil)
         try Self.expectConverted(try #require(await copy.playset("Old")), roots: copy.roots)
         #expect(try copy.text(of: "Old").contains(#""AutoSave": false"#))
-    }
-
-    @Test("when Skyve.exe starts during a conversion, the file stays where it was and no playset is written", arguments: [1, 2, 3])
-    func conversionStoppedBySkyveChangesNothing(readsBeforeSkyve: Int) async throws {
-        let copy = try EditingCopy()
-        try copy.fixtures.write(Self.loadOrderModPlayset, to: "GameData/LoadOrder/LOMPlaysets/Old.xml")
-        let before = try copy.files()
-        let probe = FakeProcessProbe()
-        probe.start(skyve: true, afterReads: readsBeforeSkyve)
-        do {
-            let conversion = try await copy.core(probe).convertLoadOrderModPlaysets()
-            #expect(conversion.converted.isEmpty)
-            #expect(conversion.stopped != nil)
-        } catch {
-            #expect(error == .write(.refused(.skyveRunning)))
-        }
-        #expect(try copy.files().filter { !$0.key.hasPrefix("GameData/LoadOrder/LOMPlaysets/Legacy") } == before)
     }
 
     @Test("importing a Load Order Mod playset converts it and leaves the file where it is")
@@ -881,13 +824,48 @@ struct PlaysetEditingTests {
         #expect(try copy.files() == before)
     }
 
-    @Test("while Skyve.exe runs every playset operation is refused and nothing is written", arguments: PlaysetOperation.allCases)
-    func skyveRunningRefuses(operation: PlaysetOperation) async throws {
+    /// Each operation with Skyve.exe running from the start, and those that read the process
+    /// table more than once with Skyve.exe starting after each of those reads.
+    static let skyveStarts: [(PlaysetOperation, Int)] = PlaysetOperation.allCases.map { ($0, 0) } + [
+        (.renameCurrent, 1), (.renameCurrent, 2),
+        (.deleteCurrent, 1), (.deleteCurrent, 2), (.deleteCurrent, 3),
+        (.everyPlayset, 1), (.everyPlayset, 2),
+        (.convertLoadOrderMod, 1), (.convertLoadOrderMod, 2), (.convertLoadOrderMod, 3),
+    ]
+
+    @Test("while Skyve.exe runs, or once it starts part way, every playset operation is refused and nothing is written", arguments: skyveStarts)
+    func skyveRunningRefuses(operation: PlaysetOperation, readsBeforeSkyve: Int) async throws {
         let copy = try EditingCopy()
+        if operation == .convertLoadOrderMod {
+            try copy.fixtures.write(Self.loadOrderModPlayset, to: "GameData/LoadOrder/LOMPlaysets/Old.xml")
+        }
         let before = try copy.files()
-        let core = copy.core(FakeProcessProbe(skyveRunning: true))
-        await #expect(throws: PlaysetEditFailure.write(.refused(.skyveRunning))) { try await operation.run(on: core) }
-        #expect(try copy.files() == before)
+        let probe = FakeProcessProbe()
+        probe.start(skyve: true, afterReads: readsBeforeSkyve)
+        let core = copy.core(probe)
+
+        switch operation {
+        case .deleteCurrent where readsBeforeSkyve > 0:
+            // CurrentPlayset may already be in the Trash, but the playset is still there.
+            let current = "\(Self.profiles)/Yo.json"
+            _ = try? await operation.run(on: core)
+            #expect(try copy.files()[current] == before[current])
+            #expect(await copy.playset("Yo") != nil)
+        case .convertLoadOrderMod where readsBeforeSkyve > 0:
+            // The conversion may stop part way instead of throwing, but the file stays where it
+            // was and no playset is written.
+            do {
+                let conversion = try await core.convertLoadOrderModPlaysets()
+                #expect(conversion.converted.isEmpty)
+                #expect(conversion.stopped != nil)
+            } catch {
+                #expect(error == .write(.refused(.skyveRunning)))
+            }
+            #expect(try copy.files() == before)
+        default:
+            await #expect(throws: PlaysetEditFailure.write(.refused(.skyveRunning))) { try await operation.run(on: core) }
+            #expect(try copy.files() == before)
+        }
     }
 
     @Test("while the game runs, playsets can still be created, renamed, deleted and edited")
@@ -908,7 +886,7 @@ struct PlaysetEditingTests {
 
 /// One of the playset operations, for the tests that every one of them is refused.
 enum PlaysetOperation: String, CaseIterable, CustomTestStringConvertible, Sendable {
-    case create, createFromGame, duplicate, rename, delete, edit, editCurrent, importFile, merge, exclude, everyPlayset, convertLoadOrderMod, useTemporary, editLoadingScreenMod
+    case create, createFromGame, duplicate, rename, renameCurrent, delete, deleteCurrent, edit, editCurrent, importFile, merge, exclude, everyPlayset, convertLoadOrderMod, useTemporary, editLoadingScreenMod
 
     var testDescription: String { rawValue }
 
@@ -918,7 +896,9 @@ enum PlaysetOperation: String, CaseIterable, CustomTestStringConvertible, Sendab
         case .createFromGame: try await core.createPlayset(named: "New", from: .gameSideFiles)
         case .duplicate: try await core.duplicatePlayset(named: "Yo", as: "New")
         case .rename: try await core.renamePlayset(named: "Yo-test", to: "New")
+        case .renameCurrent: try await core.renamePlayset(named: "Yo", to: "Main")
         case .delete: _ = try await core.deletePlayset(named: "Yo-test", trash: FakeTrash())
+        case .deleteCurrent: _ = try await core.deletePlayset(named: "Yo", trash: FakeTrash())
         case .edit: _ = try await core.editPlayset(named: "Yo-test", [.setFavorite(true)])
         case .editCurrent: _ = try await core.editPlayset(named: "Yo", [.setFavorite(true)])
         case .merge: _ = try await core.editPlayset(named: "Yo-test", [.mergeEntries(fromPlaysetNamed: "Yo")])
