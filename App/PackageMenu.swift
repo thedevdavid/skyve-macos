@@ -105,12 +105,13 @@ struct TrashRequest {
     var names: [String] = []
 
     /// What Move to Trash moves for `rows`, as Skyve's Delete does, and what to call each in
-    /// the confirmation. The game's own mods and the **Required mods** are left out.
+    /// the confirmation. What the core keeps from the Trash, the game's own mods and the
+    /// **Required mods** with their assets, is left out.
     init<Row: LibraryRow>(_ rows: [Row], in library: Library) {
-        for row in rows where !row.isRequired && row.source != .gameMods && !targets.contains(row.trashTarget) {
+        for row in rows where !targets.contains(row.trashTarget) {
+            guard let package = library.package(row.packageID), package.reasonKeptFromTrash == nil else { continue }
             targets.append(row.trashTarget)
-            let package = library.package(row.packageID)
-            names.append(row.trashTarget == .package(row.packageID) ? package?.displayName ?? row.name : row.name)
+            names.append(row.trashTarget == .package(row.packageID) ? package.displayName : row.name)
         }
     }
 

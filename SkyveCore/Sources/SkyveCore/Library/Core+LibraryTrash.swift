@@ -16,6 +16,17 @@ public struct LibraryTrashOutcome: Sendable, Equatable {
     public var failed: [UntrashedItem]
 }
 
+extension Package {
+    /// Why this package stays out of the Trash, or `nil` when it may move: the game's own mods
+    /// and the **Required mods** stay installed. ``Core/moveToTrash(_:trash:)`` refuses such a
+    /// package, and the app offers none of its rows.
+    public var reasonKeptFromTrash: String? {
+        if source == .gameMods { return "it is one of the game's own mods" }
+        if isRequired { return "it is a required mod, which must stay installed" }
+        return nil
+    }
+}
+
 extension Core {
     /// Moves installed **Packages**, or single local **Assets**, to `trash`, as Skyve's Delete
     /// does, except that nothing is deleted for good. The library is scanned again first, and
@@ -46,7 +57,7 @@ extension Core {
                     failed.append(UntrashedItem(item: Self.placeholder(for: id), reason: "it is no longer installed"))
                     continue
                 }
-                if let reason = Self.keepReason(package) {
+                if let reason = package.reasonKeptFromTrash {
                     failed.append(UntrashedItem(item: package.folder, reason: reason))
                     continue
                 }
@@ -63,13 +74,6 @@ extension Core {
         }
         let moves = try await writeGate.moveToTrash(planned, trash: trash, probe: processProbe, whileGameRuns: false)
         return LibraryTrashOutcome(moved: moves.moved, failed: failed + moves.failed)
-    }
-
-    /// Why a package never moves to the Trash, or `nil` when it may.
-    private static func keepReason(_ package: Package) -> String? {
-        if package.source == .gameMods { return "it is one of the game's own mods" }
-        if package.isRequired { return "it is a required mod, which must stay installed" }
-        return nil
     }
 
     /// What a failure names for a package that isn't installed: its **Workshop id** or path.
