@@ -150,9 +150,11 @@ struct PlaysetsView: View {
             } primaryAction: {
                 nameRequest = .new(.empty)
             }
+            .labelStyle(.titleAndIcon)
             .help(help ?? "New empty playset; hold the button for one from what the game loads now")
             .disabled(!canEdit)
             Button("Import Playset…", systemImage: "square.and.arrow.down") { isChoosingImport = true }
+                .labelStyle(.titleAndIcon)
                 .help(help ?? "Import a playset file, or the playset in a Skyve log zip")
                 .disabled(!canEdit)
         }

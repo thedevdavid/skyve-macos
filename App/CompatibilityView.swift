@@ -132,6 +132,7 @@ struct CompatibilityView: View {
         }
         ToolbarItemGroup {
             CompatibilityListOptions(filter: $model.filter)
+                .labelStyle(.titleAndIcon)
             CompatibilityActionsMenu(
                 model: model,
                 refusal: refusal,
@@ -139,10 +140,12 @@ struct CompatibilityView: View {
                 requestSnoozeReset: { confirmsReset = true },
                 importReport: { isChoosingReport = true }
             )
+            .labelStyle(.titleAndIcon)
         }
         ToolbarSpacer(.fixed)
         ToolbarItem {
-            Button("Apply All") { confirmsApplyAll = true }
+            Button("Apply All", systemImage: "wand.and.stars") { confirmsApplyAll = true }
+                .labelStyle(.titleAndIcon)
                 .disabled(recommended.isEmpty || refusal != nil || model.isPerforming)
                 .help(refusal.map { "Read-only mode: \($0.message)" } ?? "Runs the top suggested action of each package shown: edits the current playset, which is then applied, and the Subscription queue")
         }

@@ -144,12 +144,15 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup {
             BulkActionsMenu(list: list, context: context) { exclusionRequest = $0 }
+                .labelStyle(.titleAndIcon)
             LibraryFilterButton(list: list, playsetNames: model.playsets?.playsets.map(\.name) ?? [], offersEnabled: keepsApart && Row.hasEnabledFlag)
+                .labelStyle(.titleAndIcon)
         }
         ToolbarSpacer(.fixed)
         ToolbarItem {
             // View > Show Inspector (⌃⌘I) toggles it too.
             Toggle("Inspector", systemImage: "sidebar.trailing", isOn: $isInspectorPresented)
+                .labelStyle(.titleAndIcon)
                 .help("Show or hide the inspector")
         }
     }
