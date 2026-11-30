@@ -39,7 +39,7 @@ struct MenuBarContent: View {
 
     /// A request to **Make current** from a link or option is held until it is applied.
     private var heldSwitch: String? {
-        guard let name = router.makeCurrentRequest, name != model.playsets?.currentPlaysetName else { return nil }
+        guard let name = router.makeCurrentRequest, !Playsets.isSamePlayset(name, model.playsets?.currentPlaysetName) else { return nil }
         return "Held: make \(name) current (apply it, or launch from the app)"
     }
 

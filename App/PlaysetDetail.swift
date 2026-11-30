@@ -184,7 +184,7 @@ private struct MakeCurrentNote: View {
     @Environment(AppRouter.self) private var router
 
     var body: some View {
-        if router.makeCurrentRequest == playset.name, !playset.isCurrent {
+        if Playsets.isSamePlayset(router.makeCurrentRequest, playset.name), !playset.isCurrent {
             Label("A link asked to make this playset current. Apply it from its Apply preview, or launch from the app to apply it first.",
                   systemImage: "clock")
                 .foregroundStyle(.orange)
