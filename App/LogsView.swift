@@ -47,9 +47,13 @@ struct LogsView: View {
                 .help("Show the game's log or data folder in Finder")
                 Button("Refresh", systemImage: "arrow.clockwise") { revision += 1 }
                     .labelStyle(.titleAndIcon)
-                    .keyboardShortcut("r")
                     .help("Read the logs again")
             }
+        }
+        // View > Refresh (⌘R) reads them again too.
+        .sectionCommands([.refresh])
+        .onSectionCommand { command in
+            if command == .refresh { revision += 1 }
         }
         .fileImporter(isPresented: $isChoosingLog, allowedContentTypes: [.log, .zip]) { result in
             if case .success(let file) = result { opened = LogTraceSheet.Opened(file: file) }

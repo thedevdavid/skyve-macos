@@ -1,16 +1,17 @@
 import SkyveCore
 import SwiftUI
 
-/// The dashboard as one grouped form, as System Settings lays out a pane: the notification
-/// centre, the **Current playset** and the favourite playsets with whether the game or Skyve.exe
-/// is running, a summary of the **Compatibility report**, the library counts, disk usage and the
-/// install paths, each its own section.
+/// The dashboard as grouped forms, as System Settings lays out a pane, in two columns when the
+/// window is wide enough: the notification centre, the **Current playset** and the favourite
+/// playsets with whether the game or Skyve.exe is running, and a summary of the
+/// **Compatibility report** in the first; the library counts, disk usage and the install paths
+/// in the second. Each is its own section.
 struct DashboardView: View {
     let model: AppModel
     @Environment(NotificationCentre.self) private var notifications
 
     var body: some View {
-        Form {
+        FormColumns {
             DashboardNotifications(centre: notifications, library: model.library)
             Section("Playsets") {
                 if let playsets = model.playsets {
@@ -33,6 +34,7 @@ struct DashboardView: View {
             } else {
                 Section("Compatibility") { ProgressView() }
             }
+        } trailing: {
             Section("Library") {
                 if let library = model.library {
                     LabeledContent("Packages") { Text(library.packages.count, format: .number) }
@@ -57,7 +59,6 @@ struct DashboardView: View {
                 }
             }
         }
-        .formStyle(.grouped)
         .navigationTitle("Dashboard")
     }
 }

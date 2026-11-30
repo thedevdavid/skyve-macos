@@ -55,30 +55,8 @@ struct CompatibilityActionsMenu: View {
         let shown = model.listing?.items ?? []
         let selected = model.listing?.selectedItems(model.selection) ?? []
         let items = selected.isEmpty ? shown : selected
-        let packages = CompatibilityListing.packages(of: items).count
-        let ids = CompatibilityListing.workshopIDs(of: items)
-        let scope = "\(packages) \(selected.isEmpty ? "Shown" : "Selected") \(packages == 1 ? "Package" : "Packages")"
-        let isAllowed = refusal == nil && !model.isPerforming && !items.isEmpty
         Menu {
-            Section(scope) {
-                Button("Include", systemImage: "checkmark.circle") {
-                    Task { await model.perform(.include, on: items.map(\.id)) }
-                }
-                .disabled(!isAllowed)
-                Button("Exclude…", systemImage: "xmark.circle") {
-                    request(CompatibilityBulkRequest(action: .exclude, items: items.map(\.id), packages: packages))
-                }
-                .disabled(!isAllowed)
-                Button("Unsubscribe…", systemImage: "minus.circle") {
-                    request(CompatibilityBulkRequest(action: .unsubscribe, items: items.map(\.id), packages: packages))
-                }
-                .disabled(!isAllowed || ids.isEmpty)
-                Divider()
-                Button("Copy Workshop IDs (\(ids.count))", systemImage: "doc.on.doc") {
-                    Clipboard.copy(ids.map(\.description))
-                }
-                .disabled(ids.isEmpty)
-            }
+            CompatibilityPackageActions(model: model, refusal: refusal, items: items, isSelection: !selected.isEmpty, request: request)
             // Snoozed items stay in the report, below the rest, and don't count toward a
             // package's severity.
             Section("Snoozes") {
@@ -99,6 +77,45 @@ struct CompatibilityActionsMenu: View {
             Label("Actions", systemImage: "ellipsis")
         }
         .help(refusal.map { "Read-only mode: \($0.message)" } ?? "Act on the packages of the selected items, or of every item shown")
+    }
+}
+
+/// Include, Exclude, Unsubscribe and Copy Workshop IDs for the packages of `items`, as one
+/// section titled with how many packages they are. The toolbar's Actions menu and the list's
+/// context menu both show it.
+struct CompatibilityPackageActions: View {
+    let model: CompatibilityModel
+    let refusal: ReadOnlyReason?
+    let items: [CompatibilityItem]
+    /// Whether `items` are the selected ones, rather than every one shown.
+    let isSelection: Bool
+    /// Asks to make a change that leaves packages out, after the player confirms.
+    let request: (CompatibilityBulkRequest) -> Void
+
+    var body: some View {
+        let packages = CompatibilityListing.packages(of: items).count
+        let ids = CompatibilityListing.workshopIDs(of: items)
+        let scope = "\(packages) \(isSelection ? "Selected" : "Shown") \(packages == 1 ? "Package" : "Packages")"
+        let isAllowed = refusal == nil && !model.isPerforming && !items.isEmpty
+        Section(scope) {
+            Button("Include", systemImage: "checkmark.circle") {
+                Task { await model.perform(.include, on: items.map(\.id)) }
+            }
+            .disabled(!isAllowed)
+            Button("Exclude…", systemImage: "xmark.circle") {
+                request(CompatibilityBulkRequest(action: .exclude, items: items.map(\.id), packages: packages))
+            }
+            .disabled(!isAllowed)
+            Button("Unsubscribe…", systemImage: "minus.circle") {
+                request(CompatibilityBulkRequest(action: .unsubscribe, items: items.map(\.id), packages: packages))
+            }
+            .disabled(!isAllowed || ids.isEmpty)
+            Divider()
+            Button("Copy Workshop IDs (\(ids.count))", systemImage: "doc.on.doc") {
+                Clipboard.copy(ids.map(\.description))
+            }
+            .disabled(ids.isEmpty)
+        }
     }
 }
 

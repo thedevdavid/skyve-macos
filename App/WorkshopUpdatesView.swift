@@ -107,8 +107,10 @@ struct WorkshopUpdatesView: View {
                     }
                     .disabled(updates.notDownloaded.isEmpty)
                 }
+                .labelStyle(.titleAndIcon)
                 .help("Ask Steam to download every out-of-date package again, except those gone from the Workshop, or every subscribed item not in the Workshop folder")
                 Button("Subscribe by Workshop ID…", systemImage: "plus") { isSubscribingByID = true }
+                    .labelStyle(.titleAndIcon)
                     .help("Subscribe to, or unsubscribe from, Workshop items by their ids or links")
             }
         }
@@ -117,6 +119,7 @@ struct WorkshopUpdatesView: View {
             Button("Refresh", systemImage: "arrow.clockwise") {
                 Task { await workshop.refresh() }
             }
+            .labelStyle(.titleAndIcon)
             .disabled(workshop.isRefreshing)
             .help("Ask Steam for the latest details of the installed Workshop packages")
         }

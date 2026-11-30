@@ -47,21 +47,13 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
             .onSectionCommand(perform)
     }
 
-    /// The selected rows the table shows.
-    private var selectedRows: [Row] {
-        list.visible.filter { list.selection.contains($0.id) }
-    }
-
     /// The selected rows' Workshop ids, each once.
-    private var selectedWorkshopIDs: [WorkshopID] {
-        var seen: Set<WorkshopID> = []
-        return selectedRows.compactMap(\.workshopID).filter { seen.insert($0).inserted }
-    }
+    private var selectedWorkshopIDs: [WorkshopID] { list.selectedRows.workshopIDs }
 
     /// The menu bar commands that act on the selected rows now.
     private var commands: Set<SectionCommand> {
         var commands: Set<SectionCommand> = []
-        if let library = model.library, context.writeAccess.isAllowed, !TrashRequest(selectedRows, in: library).targets.isEmpty {
+        if let library = model.library, context.writeAccess.isAllowed, !TrashRequest(list.selectedRows, in: library).targets.isEmpty {
             commands.insert(.moveToTrash)
         }
         let ids = selectedWorkshopIDs
@@ -74,7 +66,7 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
         switch command {
         case .moveToTrash:
             guard let library = model.library, context.writeAccess.isAllowed else { return }
-            let request = TrashRequest(selectedRows, in: library)
+            let request = TrashRequest(list.selectedRows, in: library)
             if !request.targets.isEmpty { trashRequest = request }
         case .redownload:
             let ids = selectedWorkshopIDs
@@ -98,7 +90,7 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
                     .contextMenu(forSelectionType: Row.ID.self) { ids in
                         if !ids.isEmpty {
                             PackageMenu(
-                                rows: list.visible.filter { ids.contains($0.id) },
+                                rows: list.visibleRows(ids),
                                 library: library,
                                 context: context,
                                 workshop: workshop,
@@ -107,10 +99,10 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
                             )
                         }
                     }
-                    .copyable(Clipboard.payload(list.visible.filter { list.selection.contains($0.id) }.map(\.name)))
+                    .copyable(Clipboard.payload(list.selectedRows.map(\.name)))
                     // Delete asks to move the selected rows to the Trash, as the menu's Move to Trash… does.
                     .onDeleteCommand {
-                        let request = TrashRequest(list.visible.filter { list.selection.contains($0.id) }, in: library)
+                        let request = TrashRequest(list.selectedRows, in: library)
                         if !request.targets.isEmpty, context.writeAccess.isAllowed { trashRequest = request }
                     }
             }
@@ -144,12 +136,15 @@ struct LibraryTableScaffold<Row: LibraryRow, Content: View>: View {
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup {
             BulkActionsMenu(list: list, context: context) { exclusionRequest = $0 }
+                .labelStyle(.titleAndIcon)
             LibraryFilterButton(list: list, playsetNames: model.playsets?.playsets.map(\.name) ?? [], offersEnabled: keepsApart && Row.hasEnabledFlag)
+                .labelStyle(.titleAndIcon)
         }
         ToolbarSpacer(.fixed)
         ToolbarItem {
             // View > Show Inspector (⌃⌘I) toggles it too.
             Toggle("Inspector", systemImage: "sidebar.trailing", isOn: $isInspectorPresented)
+                .labelStyle(.titleAndIcon)
                 .help("Show or hide the inspector")
         }
     }

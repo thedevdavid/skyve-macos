@@ -27,8 +27,7 @@ struct BulkActions: Equatable {
 
     init() {}
 
-    init<Row: LibraryRow>(visible: [Row], selection: Set<Row.ID>, rowCount: Int, keepingEnabledApart: Bool, linkingModAssets: Bool) {
-        let selected = visible.filter { selection.contains($0.id) }
+    init<Row: LibraryRow>(visible: [Row], selected: [Row], rowCount: Int, keepingEnabledApart: Bool, linkingModAssets: Bool) {
         let rows = selected.isEmpty ? visible : selected
         func includedEdits(_ isOn: Bool, of rows: [Row]) -> IncludedEdits {
             let perRow = rows
@@ -47,7 +46,6 @@ struct BulkActions: Equatable {
             disable = rows.compactMap { $0.enabledFlag == true ? $0.enabledEdit(false) : nil }
             switchedOff = includedEdits(false, of: rows.filter { $0.enabledFlag == false && $0.isIncluded })
         }
-        var seen: Set<WorkshopID> = []
-        workshopIDs = rows.compactMap(\.workshopID).filter { seen.insert($0).inserted }
+        workshopIDs = rows.workshopIDs
     }
 }

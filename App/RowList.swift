@@ -47,6 +47,15 @@ final class RowList<Row: LibraryRow> {
         annotate()
     }
 
+    /// The rows shown whose ids are among `ids`, in the table's order. A row the search or
+    /// filters hide doesn't count.
+    func visibleRows(_ ids: Set<Row.ID>) -> [Row] {
+        visible.filter { ids.contains($0.id) }
+    }
+
+    /// The selected rows the table shows.
+    var selectedRows: [Row] { visibleRows(selection) }
+
     /// The package of the one selected row, if exactly one is selected.
     var selectedPackageID: Package.ID? {
         guard selection.count == 1, let id = selection.first else { return nil }
@@ -74,7 +83,7 @@ final class RowList<Row: LibraryRow> {
     private func refreshActions() {
         let actions = BulkActions(
             visible: visible,
-            selection: selection,
+            selected: selectedRows,
             rowCount: rows.count,
             keepingEnabledApart: filterContext.keepsEnabledApart,
             linkingModAssets: hidesModPackageAssets

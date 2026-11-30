@@ -31,7 +31,7 @@ struct AssetsView: View {
     private var namingColumns: some TableColumnContent<AssetRow, KeyPathComparator<AssetRow>> {
         let context = context
         TableColumn("Included", value: \.includedSortKey) { (row: AssetRow) in
-            LibraryEditToggle(label: "Include \(row.name)", isOn: row.isIncluded, context: context) {
+            EditToggle(label: "Include \(row.name)", isOn: row.isIncluded, context: context) {
                 row.includedEdits($0, keepingEnabledApart: false, linkingModAssets: false)
             }
         }

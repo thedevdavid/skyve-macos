@@ -103,7 +103,7 @@ private struct LaunchDescription {
         } else {
             lines.append("Launches with no current playset, so with no launch options.")
         }
-        if let makeCurrentRequest, makeCurrentRequest != command.playsetName {
+        if let makeCurrentRequest, !Playsets.isSamePlayset(makeCurrentRequest, command.playsetName) {
             lines.append("Applies \(makeCurrentRequest) first, which a link or option asked to make current, unless writes are refused or Skyve.exe is running.")
         }
         if let pendingApplyName {

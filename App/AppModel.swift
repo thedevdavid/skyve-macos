@@ -15,8 +15,6 @@ final class AppModel {
     private(set) var library: Library?
     private(set) var playsets: Playsets?
     private(set) var coexistence: Coexistence?
-    /// Cupertino's report, for the menu bar's status line.
-    private(set) var cupertino: Cupertino?
     /// Goes up each time a **Game-side file** or the **Skyve folder** changes, so an
     /// **Apply preview** on screen is computed again.
     private(set) var previewRevision = 0
@@ -68,6 +66,9 @@ final class AppModel {
                 await self.pendingApply.run()
             }
             group.addTask {
+                await CupertinoModel.shared(for: self.core).run()
+            }
+            group.addTask {
                 for await state in coexistenceUpdates {
                     await self.setCoexistence(state)
                 }
@@ -106,10 +107,8 @@ final class AppModel {
         async let discovery = scope.discovery ? core.discovery() : nil
         async let library = scope.library ? timedLibrary() : nil
         async let playsets = scope.playsets ? core.playsets() : nil
-        async let cupertino = scope.cupertino ? core.cupertino() : nil
 
         if let discovery = await discovery { update(\.discovery, to: discovery) }
-        if let cupertino = await cupertino { update(\.cupertino, to: cupertino) }
         // Both are set in one step, so the sections that follow them rebuild once.
         let newLibrary = await library
         let newPlaysets = await playsets
@@ -143,13 +142,11 @@ private struct ReloadScope {
     var library = false
     var playsets = false
     var preview = false
-    var cupertino = false
 
     init(_ changes: Set<Change>) {
         for change in changes {
             switch change {
             case .rescanAll:
-                cupertino = true
                 discovery = true
                 library = true
                 playsets = true
@@ -169,11 +166,11 @@ private struct ReloadScope {
                 playsets = true
                 preview = true
             case .cupertino:
-                // The Cupertino section follows its own changes; this copy feeds the menu bar.
-                cupertino = true
+                // ``CupertinoModel`` follows the report's own changes.
+                break
             }
         }
     }
 
-    var isEmpty: Bool { !(discovery || library || playsets || preview || cupertino) }
+    var isEmpty: Bool { !(discovery || library || playsets || preview) }
 }

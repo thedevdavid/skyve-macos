@@ -33,21 +33,16 @@ struct LibraryEditContext {
     }
 }
 
-/// A table cell's checkbox whose change is one edit of the **Current playset**. A locked one,
-/// for a **Required mod**, stays on.
-struct LibraryEditToggle: View {
-    let label: String
-    let isOn: Bool
-    var isLocked = false
-    let context: LibraryEditContext
-    let edits: (Bool) -> [PlaysetEdit]
-
-    var body: some View {
-        Toggle(label, isOn: Binding { isOn } set: { context.run(edits($0)) })
-            .labelsHidden()
-            .toggleStyle(.checkbox)
-            .disabled(isLocked || !context.isAllowed)
-            .help(isLocked ? "Required mods always stay on" : context.reason.map { "Editing is off: \($0)" } ?? "")
+extension EditToggle {
+    /// A library table's checkbox, whose change is one edit of the **Current playset**. A
+    /// locked one, for a **Required mod**, stays on.
+    init(label: String, isOn: Bool, isLocked: Bool = false, context: LibraryEditContext, edits: @escaping (Bool) -> [PlaysetEdit]) {
+        self.init(
+            label: label,
+            isOn: isOn,
+            isDisabled: isLocked || !context.isAllowed,
+            help: isLocked ? "Required mods always stay on" : context.reason.map { "Editing is off: \($0)" } ?? ""
+        ) { context.run(edits($0)) }
     }
 }
 

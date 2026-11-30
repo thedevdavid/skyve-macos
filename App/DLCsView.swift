@@ -68,9 +68,11 @@ struct DLCsView: View {
                     Button("Exclude All Shown", systemImage: "xmark.circle") { setExcluded(rows.map(\.id), true) }
                         .help(writeRefusal ?? "Exclude the \(rows.count) DLCs shown")
                 }
+                .labelStyle(.titleAndIcon)
                 .disabled(rows.isEmpty || writeRefusal != nil || isWriting)
                 .help(writeRefusal ?? "Include or exclude the \(rows.count) DLCs shown")
                 Button("Refresh Store Data", systemImage: "arrow.clockwise") { refreshStore(nil) }
+                    .labelStyle(.titleAndIcon)
                     .disabled(isRefreshing)
                     .help("Ask the Steam store for the game's DLCs and each one's description, price and release date")
             }
@@ -78,6 +80,7 @@ struct DLCsView: View {
             ToolbarItem {
                 // View > Show Inspector (⌃⌘I) toggles it too.
                 Toggle("Inspector", systemImage: "sidebar.trailing", isOn: $isInspectorPresented)
+                    .labelStyle(.titleAndIcon)
                     .help("Show or hide the inspector")
             }
         }
