@@ -1,32 +1,16 @@
 import SkyveCore
 import SwiftUI
 
-/// Skyve's Reload All Data, the Utilities toolbar's button on ⌘R: everything read again as at
-/// launch, Steam's item details included.
+/// Skyve's Reload All Data, the Utilities toolbar's button; View > Refresh (⌘R) runs it too.
 struct ReloadAllButton: View {
-    let model: AppModel
-    @State private var isAskingSteam = false
-
-    private var workshop: WorkshopUpdatesModel { .shared(for: model.core) }
+    let isReloading: Bool
+    let reload: () -> Void
 
     var body: some View {
-        Button("Reload All Data", systemImage: "arrow.clockwise") {
-            Task { await reload() }
-        }
-        .labelStyle(.titleAndIcon)
-        .keyboardShortcut("r")
-        .disabled(isReloading)
-        .help("Reads the library, playsets, game files and Compatibility report again, and asks Steam for the items' details, as at launch")
-    }
-
-    private var isReloading: Bool { model.isReloadingAll || isAskingSteam }
-
-    private func reload() async {
-        model.reloadAll()
-        isAskingSteam = true
-        defer { isAskingSteam = false }
-        await workshop.refresh()
-        await model.compatibility.rebuild()
+        Button("Reload All Data", systemImage: "arrow.clockwise", action: reload)
+            .labelStyle(.titleAndIcon)
+            .disabled(isReloading)
+            .help("Reads the library, playsets, game files and Compatibility report again, and asks Steam for the items' details, as at launch")
     }
 }
 
