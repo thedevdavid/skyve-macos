@@ -2,7 +2,7 @@
 
 ## Review step
 
-Before a PR into `develop` merges, a reviewer reads the diff against this file and `docs/DECISIONS.md`'s invariants.
+Before a PR into `main` merges, a reviewer reads the diff against this file and `docs/DECISIONS.md`'s invariants.
 
 ## Review traps
 

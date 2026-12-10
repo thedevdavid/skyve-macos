@@ -8,7 +8,7 @@ skyve-macos is a native macOS mod manager for Cities: Skylines 1 that replaces r
 
 Issues live in the GitHub Issues of `thedevdavid/skyve-macos`, used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
-PRs go into `develop`, but the default branch is `main`, so "Closes #N" in a PR into `develop` doesn't close the issue. Close it by hand with `gh issue close` after the merge.
+PRs go into `main`, the one long-lived branch and the default, so "Closes #N" in a PR closes the issue when it merges.
 
 ### Triage labels
 
@@ -81,7 +81,7 @@ To see the app, run `tools/screenshots.sh`: it writes a PNG of every sidebar sec
 
 ## Review
 
-Reviewers read `CODING_STANDARDS.md` before a PR into `develop` merges.
+Reviewers read `CODING_STANDARDS.md` before a PR into `main` merges.
 
 ## Fixtures
 
