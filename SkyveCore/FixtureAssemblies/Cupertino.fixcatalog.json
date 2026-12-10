@@ -1,0 +1,384 @@
+{
+  "catalogSchemaVersion": 1,
+  "catalogVersion": 1,
+  "gameVersionTested": "1.21.2-f5",
+  "minEngineVersion": "0.1.0",
+  "fixes": [
+    {
+      "id": "sample.fix-01",
+      "title": "Sample fix 01",
+      "description": "Sample description 01.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {
+        "workshopIds": [
+          2060000000
+        ]
+      },
+      "evidenceUrl": "https://example.com/links/01"
+    },
+    {
+      "id": "sample.fix-02",
+      "title": "Sample fix 02",
+      "description": "Sample description 02.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {
+        "workshopIds": [
+          2810000000
+        ]
+      },
+      "evidenceUrl": "https://example.com/links/02"
+    },
+    {
+      "id": "sample.fix-03",
+      "title": "Sample fix 03",
+      "description": "Sample description 03.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {
+        "workshopIds": [
+          841000000,
+          2060000000
+        ]
+      },
+      "evidenceUrl": "https://example.com/links/03"
+    },
+    {
+      "id": "sample.fix-04",
+      "title": "Sample fix 04",
+      "description": "Sample description 04.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {
+        "workshopIds": [
+          3530000000
+        ]
+      },
+      "evidenceUrl": "https://example.com/links/04"
+    },
+    {
+      "id": "sample.fix-05",
+      "title": "Sample fix 05",
+      "description": "Sample description 05.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "see the forum thread"
+    },
+    {
+      "id": "sample.fix-06",
+      "title": "Sample fix 06",
+      "fixKind": "harmonyPatch",
+      "target": {},
+      "targetsGame": true
+    },
+    {
+      "id": "sample.fix-07",
+      "title": "Sample fix 07",
+      "description": "Sample description 07.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "cosmetic"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/07"
+    },
+    {
+      "id": "sample.fix-08",
+      "title": "Sample fix 08",
+      "description": "Sample description 08.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/08"
+    },
+    {
+      "id": "sample.fix-09",
+      "title": "Sample fix 09",
+      "description": "Sample description 09.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/09"
+    },
+    {
+      "id": "sample.fix-10",
+      "title": "Sample fix 10",
+      "description": "Sample description 10.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/10"
+    },
+    {
+      "id": "sample.fix-11",
+      "title": "Sample fix 11",
+      "description": "Sample description 11.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/11"
+    },
+    {
+      "id": "sample.fix-12",
+      "title": "Sample fix 12",
+      "description": "Sample description 12.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/12"
+    },
+    {
+      "id": "sample.fix-13",
+      "title": "Sample fix 13",
+      "description": "Sample description 13.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/13"
+    },
+    {
+      "id": "sample.fix-14",
+      "title": "Sample fix 14",
+      "description": "Sample description 14.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/14"
+    },
+    {
+      "id": "sample.fix-15",
+      "title": "Sample fix 15",
+      "description": "Sample description 15.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/15"
+    },
+    {
+      "id": "sample.fix-16",
+      "title": "Sample fix 16",
+      "description": "Sample description 16.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/16"
+    },
+    {
+      "id": "sample.fix-17",
+      "title": "Sample fix 17",
+      "description": "Sample description 17.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/17"
+    },
+    {
+      "id": "sample.fix-18",
+      "title": "Sample fix 18",
+      "description": "Sample description 18.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/18"
+    },
+    {
+      "id": "sample.fix-19",
+      "title": "Sample fix 19",
+      "description": "Sample description 19.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/19"
+    },
+    {
+      "id": "sample.fix-20",
+      "title": "Sample fix 20",
+      "description": "Sample description 20.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/20"
+    },
+    {
+      "id": "sample.fix-21",
+      "title": "Sample fix 21",
+      "description": "Sample description 21.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/21"
+    },
+    {
+      "id": "sample.fix-22",
+      "title": "Sample fix 22",
+      "description": "Sample description 22.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/22"
+    },
+    {
+      "id": "sample.fix-23",
+      "title": "Sample fix 23",
+      "description": "Sample description 23.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "critical"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/23"
+    },
+    {
+      "id": "sample.fix-24",
+      "title": "Sample fix 24",
+      "description": "Sample description 24.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "minor"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/24"
+    },
+    {
+      "id": "sample.fix-25",
+      "title": "Sample fix 25",
+      "description": "Sample description 25.",
+      "fixKind": "harmonyPatch",
+      "issue": {
+        "severity": "major"
+      },
+      "target": {},
+      "evidenceUrl": "https://example.com/links/25"
+    },
+    {
+      "id": "sample.fix-90",
+      "title": "Sample fix 90",
+      "issue": {
+        "severity": "minor"
+      }
+    },
+    {
+      "title": "No id"
+    }
+  ],
+  "advisories": [
+    {
+      "id": "sample-01",
+      "title": "Sample advisory 01",
+      "message": "Sample message 01.",
+      "severity": "major",
+      "suggestedAction": "disable",
+      "target": {
+        "workshopIds": [
+          2810000000
+        ]
+      },
+      "evidenceUrl": "https://example.com/links/51"
+    },
+    {
+      "id": "sample-02",
+      "title": "Sample advisory 02",
+      "message": "Sample message 02.",
+      "severity": "critical",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/52"
+    },
+    {
+      "id": "sample-03",
+      "title": "Sample advisory 03",
+      "message": "Sample message 03.",
+      "severity": "minor",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/53"
+    },
+    {
+      "id": "sample-04",
+      "title": "Sample advisory 04",
+      "message": "Sample message 04.",
+      "severity": "major",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/54"
+    },
+    {
+      "id": "sample-05",
+      "title": "Sample advisory 05",
+      "message": "Sample message 05.",
+      "severity": "critical",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/55"
+    },
+    {
+      "id": "sample-06",
+      "title": "Sample advisory 06",
+      "message": "Sample message 06.",
+      "severity": "minor",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/56"
+    },
+    {
+      "id": "sample-07",
+      "title": "Sample advisory 07",
+      "message": "Sample message 07.",
+      "severity": "major",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/57"
+    },
+    {
+      "id": "sample-08",
+      "title": "Sample advisory 08",
+      "message": "Sample message 08.",
+      "severity": "critical",
+      "suggestedAction": "disable",
+      "target": {},
+      "evidenceUrl": "https://example.com/links/58"
+    }
+  ]
+}

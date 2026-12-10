@@ -137,6 +137,7 @@ struct SourceRulesTests {
         "WorkshopTests:transferMod.title": "a Workshop item's title from Steam's recorded response",
         "WorkshopTests:mapMod.title": "a Workshop item's title from the test's Steam response",
         "LogsTests:deflated.traces.first?.title": "a trace's title is the game log's own line",
+        "CupertinoTests:fix01?.title": "a fix's title from the fixture's own Fix catalog",
     ]
 
     /// A message, sentence or title compared to a string literal, in either order, or a message

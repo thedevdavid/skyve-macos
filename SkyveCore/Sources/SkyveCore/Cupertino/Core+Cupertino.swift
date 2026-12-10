@@ -1,9 +1,12 @@
 import Foundation
 
-/// What the app shows about Cupertino: its last **Cupertino report**, where it is installed,
-/// and a one-line summary for the menu bar.
+/// What the app shows about Cupertino: its last **Cupertino report**, the installed
+/// Cupertino's **Fix catalog**, where it is installed, and a one-line summary for the menu bar.
 public struct Cupertino: Sendable, Equatable {
     public var report: CupertinoReportState
+    /// The installed Cupertino's **Fix catalog**, or `nil` when Cupertino isn't installed or
+    /// its DLL holds no catalog this app can read; the report then shows ids alone.
+    public var fixCatalog: CupertinoFixCatalog?
     /// Cupertino's local mod folder, `Addons/Mods/Cupertino`, when it is there.
     public var installFolder: URL?
     /// The local mods folder, `Addons/Mods`, where Cupertino is installed.
@@ -55,15 +58,24 @@ public enum CupertinoReportState: Sendable, Equatable {
 }
 
 extension Core {
-    /// Cupertino's last report and install folder, read fresh. ``Change/cupertino`` says when
-    /// to read it again.
+    /// Cupertino's last report, its **Fix catalog** and install folder, read fresh.
+    /// ``Change/cupertino`` says when to read them again.
     public func cupertino() async -> Cupertino {
         let localMods = roots.gameData.appending(path: GamePaths.localModsFolder, directoryHint: .isDirectory)
+        let installFolder = existingFolder(localMods.appending(path: Cupertino.modFolderName, directoryHint: .isDirectory))
         return Cupertino(
             report: cupertinoReport(),
-            installFolder: existingFolder(localMods.appending(path: Cupertino.modFolderName, directoryHint: .isDirectory)),
+            fixCatalog: installFolder.flatMap(fixCatalog),
+            installFolder: installFolder,
             localModsFolder: localMods
         )
+    }
+
+    private func fixCatalog(in installFolder: URL) -> CupertinoFixCatalog? {
+        let dll = installFolder.appending(path: CupertinoFixCatalog.dllName)
+        guard let bytes = AssemblyMetadata.embeddedResource(named: CupertinoFixCatalog.resourceName, contentsOf: dll)
+        else { return nil }
+        return CupertinoFixCatalog(parsing: bytes)
     }
 
     private func cupertinoReport() -> CupertinoReportState {

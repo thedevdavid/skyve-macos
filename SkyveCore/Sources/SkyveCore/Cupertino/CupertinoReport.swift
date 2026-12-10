@@ -92,7 +92,10 @@ public struct CupertinoReport: Sendable, Equatable {
         public var detail: String?
 
         /// Whether the check is about one particular mod. Cupertino names those `advisory.…`.
-        public var isModAdvisory: Bool { name.hasPrefix("advisory.") }
+        public var isModAdvisory: Bool { name.hasPrefix(Self.advisoryPrefix) }
+
+        /// The start of a mod advisory's name; the rest is its id in the **Fix catalog**.
+        static let advisoryPrefix = "advisory."
     }
 
     /// A check's result, named as Cupertino names it.

@@ -29,7 +29,7 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/age
     - `Changes/`: the FSEvents change stream.
     - `Coexistence/`: Skyve.exe and game process state. Every `coexistenceUpdates()` stream of one core shares one Skyve-folder watcher and one process watcher (`CoexistenceBroadcast`, held by the write gate).
     - `Compatibility/`: the **Compatibility snapshot** and **Compatibility report**, the report's actions (`Core.performCompatibilityActions(_:scope:)`), which write only through playset edits and the **Subscription queue**, the dashboard's counts (`CompatibilityReport.summary(in:)`), and importing another player's report.
-    - `Cupertino/`: the **Cupertino report**.
+    - `Cupertino/`: the **Cupertino report**, and the **Fix catalog** read from the installed `Cupertino.dll` (through `AssemblyMetadata.embeddedResource(named:contentsOf:)` in `Library/`).
     - `Dlc/`: the DLC list and a playset's DLC choices (`DLCList.choices(for:)`), `appinfo.vdf`, excluding DLCs in `DlcConfig.xml` (`Core.setDLCsExcluded(_:_:)`), and the Steam store's keyless `appdetails` (`Core.refreshDLCStoreDetails(_:using:now:)`).
     - `Discovery/`: finding the game, Steam and the folders.
     - `DiskUsage/`: the disk space the **Game data folder** and the **Workshop folder** take, split as Skyve's dashboard splits it.

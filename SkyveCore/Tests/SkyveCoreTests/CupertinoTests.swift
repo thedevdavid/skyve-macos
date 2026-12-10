@@ -69,5 +69,79 @@ struct CupertinoTests {
         }
         }
 
+    // MARK: Fix catalog
+
+    static let dllPath = "GameData/Addons/Mods/Cupertino/Cupertino.dll"
+
+    @Test("describes the report's fixes and mod advisories from the installed Cupertino's fix catalog")
+    func fixCatalog() async throws {
+        let cupertino = await cupertino()
+        let catalog = try #require(cupertino.fixCatalog)
+        let report = try report(cupertino)
+        func fix(_ id: String) throws -> CupertinoFixCatalog.Entry? {
+            catalog.entry(for: try #require(report.fixes.first { $0.id == id }))
+        }
+
+        let fix01 = try fix("sample.fix-01")
+        #expect(fix01?.title == "Sample fix 01")
+        #expect(fix01?.description != nil)
+        #expect(fix01?.severity == .major)
+        #expect(fix01?.targetWorkshopIDs == [2_060_000_000])
+        #expect(fix01?.evidence?.scheme == "https")
+        #expect(try fix("sample.fix-03")?.targetWorkshopIDs == [841_000_000, 2_060_000_000])
+        #expect(try fix("sample.fix-07")?.severity == .other("cosmetic"))
+
+        // An entry with only an id and a title, and an evidence note that isn't a web link.
+        let fix06 = try fix("sample.fix-06")
+        #expect(fix06 != nil)
+        #expect(fix06?.description == nil)
+        #expect(fix06?.severity == nil)
+        #expect(fix06?.targetWorkshopIDs == [])
+        #expect(try fix("sample.fix-05")?.evidence == nil)
+
+        // The report names a fix the catalog doesn't list: it keeps its row, with its id alone.
+        #expect(report.fixes.count == 26)
+        #expect(try fix("sample.fix-26") == nil)
+
+        let advisories = report.checks.filter(\.isModAdvisory)
+        #expect(advisories.count == 9)
+        #expect(catalog.entry(for: advisories[0])?.targetWorkshopIDs == [2_810_000_000])
+        #expect(catalog.entry(for: advisories[0])?.severity == .major)
+        #expect(advisories.dropLast().allSatisfy { catalog.entry(for: $0) != nil })
+        #expect(catalog.entry(for: advisories[8]) == nil)
+        #expect(report.checks.filter { !$0.isModAdvisory }.allSatisfy { catalog.entry(for: $0) == nil })
+    }
+
+    /// Ways the installed Cupertino can fail to give a fix catalog.
+    enum MissingCatalog: CaseIterable, Sendable {
+        case notInstalled, notAssembly, notJSON
+
+        func apply(to copy: TemporaryFixtures) throws {
+            switch self {
+            case .notInstalled:
+                try copy.remove("GameData/Addons/Mods/Cupertino")
+            case .notAssembly:
+                try copy.write("placeholder", to: CupertinoTests.dllPath)
+            case .notJSON:
+                var dll = try Data(contentsOf: copy.url(CupertinoTests.dllPath))
+                let start = try #require(dll.firstRange(of: Data("{\n  \"catalogSchemaVersion\"".utf8)))
+                dll.replaceSubrange(start.lowerBound..<(start.lowerBound + 1), with: Data("<".utf8))
+                try dll.write(to: copy.url(CupertinoTests.dllPath))
+            }
+        }
+    }
+
+    @Test(
+        "shows ids alone when Cupertino isn't installed, its DLL isn't a .NET assembly, or the embedded catalog isn't JSON",
+        arguments: MissingCatalog.allCases
+    )
+    func fixCatalogMissing(_ damage: MissingCatalog) async throws {
+        let copy = try TemporaryFixtures()
+        try damage.apply(to: copy)
+        let cupertino = await cupertino(in: copy.roots)
+        #expect(cupertino.fixCatalog == nil)
+        #expect(try report(cupertino).fixes.count == 26)
+    }
+
     // MARK: Missing
 }
