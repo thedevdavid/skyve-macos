@@ -11,37 +11,55 @@ public struct PackagesSinceLastSession: Sendable, Equatable {
     public var isEmpty: Bool { new.isEmpty && updated.isEmpty }
 }
 
+/// The **Packages** recorded when the app last ran, read once as it starts, so every library
+/// read of this run is compared with the same packages.
+public struct LastSessionPackages: Sendable {
+    /// `nil` until the first library that can be recorded stands in for a missing record.
+    fileprivate var recorded: [PackageHistoryKey: Date]?
+}
+
 extension Core {
+    /// Reads the **Packages** recorded when the app last ran, as Skyve reads its
+    /// `LastPackages.json`. Read it once per app run, before the first
+    /// ``packagesSinceLastSession(in:comparedWith:)``, which records over it.
+    public func lastSessionPackages() -> LastSessionPackages {
+        LastSessionPackages(recorded: PackageHistoryStore(storage: roots.appStorage).read())
+    }
+
     /// Compares the installed **Packages** with the ones recorded when the app last ran, then
-    /// records these, as Skyve does with its `LastPackages.json`. A package is updated when the
-    /// newest file in its folder was written after the recorded date.
+    /// records these for the next run. A package is updated when the newest file in its folder
+    /// was written after the recorded date. Call it with each library read, so a package Steam
+    /// adds or updates while the app runs is reported without a restart.
     ///
-    /// Call it once per app run, with the first library read. With no record, or one that
-    /// doesn't decode, it records the packages and reports nothing, so the first run never
-    /// lists every package as new. A library with no packages, or read while the **Workshop
-    /// folder** is missing, is never recorded. A Workshop package is known by its **Workshop
-    /// id**, a local one by its path inside its source folder.
-    public func takePackagesSinceLastSession(in library: Library) async -> PackagesSinceLastSession {
+    /// With no record, or one that doesn't decode, the first library that can be recorded
+    /// stands in for it, so the first run never lists every package as new, but does list the
+    /// ones added while it runs. A library with no packages, or read while the **Workshop
+    /// folder** is missing, is never recorded or compared. A Workshop package is known by its
+    /// **Workshop id**, a local one by its path inside its source folder.
+    public func packagesSinceLastSession(
+        in library: Library, comparedWith lastSession: inout LastSessionPackages
+    ) async -> PackagesSinceLastSession {
         var changes = PackagesSinceLastSession(new: [], updated: [])
         // A missing Workshop folder, such as a wrong folder choice, would record a library
         // without its Workshop packages, and they would all read as new once it is right.
         let workshopFolder = roots.workshop.path(percentEncoded: false)
         guard !library.packages.isEmpty, FileManager.default.fileExists(atPath: workshopFolder) else { return changes }
-        let store = PackageHistoryStore(storage: roots.appStorage)
-        let recorded = store.read()
         var current: [PackageHistoryKey: Date] = [:]
         for package in library.packages {
+            current[PackageHistoryKey(package)] = Self.newestFileDate(in: package.folder) ?? .distantPast
+        }
+        let recorded = lastSession.recorded ?? current
+        lastSession.recorded = recorded
+        for package in library.packages {
             let key = PackageHistoryKey(package)
-            let newest = Self.newestFileDate(in: package.folder) ?? .distantPast
-            current[key] = newest
-            guard let recorded else { continue }
             if let previous = recorded[key] {
-                if newest > previous { changes.updated.append(package.id) }
+                if let newest = current[key], newest > previous { changes.updated.append(package.id) }
             } else {
                 changes.new.append(package.id)
             }
         }
-        try? store.record(current, gate: writeGate)
+        let store = PackageHistoryStore(storage: roots.appStorage)
+        if store.read() != current { try? store.record(current, gate: writeGate) }
         return changes
     }
 
