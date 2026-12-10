@@ -4,14 +4,14 @@
         <title>skyve-macos</title>
         <item>
             <title>0.1.0</title>
-            <pubDate>Thu, 10 Dec 2026 07:38:01 -0600</pubDate>
-            <sparkle:version>5</sparkle:version>
+            <pubDate>Thu, 10 Dec 2026 07:48:25 -0600</pubDate>
+            <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<meta name="color-scheme" content="light dark"><style>:root { color-scheme: light dark; } body { font: -apple-system-body; }</style>
-<ul><li>Cupertino shows each fix and mod advisory by its title, with the mods it is about, read from the installed Cupertino. Select a row for its description, severity, evidence link and a link to each mod.</li></ul>
+<ul><li>The Dashboard&#x27;s notifications list mods you subscribe to or Steam updates while the app is open, as soon as Steam finishes downloading them, instead of only after a restart.</li></ul>
 ]]></description>
-            <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos-0.1.0-5.zip" length="5129108" type="application/octet-stream" sparkle:edSignature="otys1YqySxV3k0mzJ7vIiKbkICGMLStw/eF4beSON5mL7UiEYv99b3xfCh5VNh9ja/kvevO/hFtQ71NYV/iJBA=="/>
+            <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos-0.1.0-6.zip" length="5130252" type="application/octet-stream" sparkle:edSignature="2JF4HUP2hW9Pxr5pL9Lnrd0koEEJZCB6N3THuxJZDtSnHuulPe3VvTKwRinoq4u5K/tJezzxqBBKitspn3DLCQ=="/>
         </item>
     </channel>
 </rss>
