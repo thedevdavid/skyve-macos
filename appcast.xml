@@ -4,28 +4,14 @@
         <title>skyve-macos</title>
         <item>
             <title>0.1.0</title>
-            <pubDate>Sun, 29 Nov 2026 18:39:23 -0600</pubDate>
-            <sparkle:version>4</sparkle:version>
+            <pubDate>Thu, 10 Dec 2026 07:38:01 -0600</pubDate>
+            <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<meta name="color-scheme" content="light dark"><style>:root { color-scheme: light dark; } body { font: -apple-system-body; }</style>
-<ul><li>Toolbar items show their names next to their icons, and the Compatibility report has a right-click menu for its selection.</li><li>Dashboard and Utilities use two columns on wide windows.</li><li>⌘R refreshes Logs and Utilities through View › Refresh.</li><li>Playset names match without regard to case everywhere, as in Skyve.</li><li>Releases publish the update feed and the GitHub release safely, and can finish a half-done publish.</li></ul>
+<ul><li>Cupertino shows each fix and mod advisory by its title, with the mods it is about, read from the installed Cupertino. Select a row for its description, severity, evidence link and a link to each mod.</li></ul>
 ]]></description>
-            <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos-0.1.0-4.zip" length="5099324" type="application/octet-stream" sparkle:edSignature="o/Ua4rwVwy5E4zVNPWa6lI/+q0mM6hpkU3pS35LLz6l9rl4YZfkWpMa4Dxuou1c6Yg1AniW9x4OoUNUJzGBoAw=="/>
-            <sparkle:deltas>
-                <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos4-3.delta" sparkle:deltaFrom="3" length="419026" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="974464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="A5xtbegTiXihTjlsSZcnJkIQg86HVWtjx3C0UIt+m9fI4gGIW6hPVGb6oi+EXbhcOowIroMH6USAbPrktKSTCA=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.1.0</title>
-            <pubDate>Sun, 29 Nov 2026 10:19:58 -0600</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta name="color-scheme" content="light dark"><style>:root { color-scheme: light dark; } body { font: -apple-system-body; }</style>
-<ul><li>Dashboard: your playsets with Launch and favourites, a compatibility summary, disk usage, and a notification centre for new and updated packages.</li><li>Mods and Assets: include, exclude and enable mods from the library, with filters, search operators, bulk actions, a right-click menu, and author, update and subscribe dates. Including a mod includes its package&#x27;s assets too.</li><li>Playsets: import from a file or a Skyve log zip, export, merge another playset in, include a package in other playsets, sort and search the list, and convert old Load Order Mod playsets.</li><li>Workshop: subscribe or unsubscribe a list of items from a collection, a file or the clipboard, download every missing item, and spot items that are only partly downloaded or were removed from the Workshop.</li><li>Compatibility report: Skyve&#x27;s own rules and levels, fixes you can apply one by one or all at once, snoozes, a severity filter and search, and importing another player&#x27;s report.</li><li>DLCs: include and exclude them, search, and see which you own.</li><li>Troubleshooting: look for a recent item or one the playset leaves out, offered after the compatibility report and a clean re-download.</li><li>Logs: open a log or a zip and read its errors, and save a fuller log bundle.</li><li>Utilities: reset the compatibility snapshot, snoozes and caches, reload all data, and clean up after a test run of the game.</li><li>Launching: the Unity profiler and the Mono debugger on macOS, and command-line options to pick a playset, launch, or start without a window.</li><li>Settings: choose the game, game data and Steam folders, reset every setting, switch mods back when the game changes them, relative dates, and Workshop pages in the browser.</li><li>A first-run sheet that shows the folders the app found and what it imported from Wine Skyve, and What&#x27;s New after each update.</li><li>A native macOS interface: grouped forms, labelled toolbars, menu commands (⌘N, ⌘O, ⌘E, ⌘D, ⌘⌫, ⌘R) and right-click menus, with an amber glass cube icon.</li><li>Coexists with Skyve under Wine or CrossOver: the same files and formats, one writer at a time, atomic writes, and nothing deleted for good (removals go to the Trash).</li><li>Updates itself with Sparkle from this repository&#x27;s GitHub Pages feed.</li></ul>
-]]></description>
-            <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos-0.1.0-3.zip" length="5091369" type="application/octet-stream" sparkle:edSignature="1DwaEyRZxhZB5Qx12JUFwKxMtiQpm4eMaHFgtgHbfeOmN2G46im/IRgKkP02PKKwgoj8aB4xVf/LkBvORQyXBA=="/>
+            <enclosure url="https://thedevdavid.github.io/skyve-macos/skyve-macos-0.1.0-5.zip" length="5129108" type="application/octet-stream" sparkle:edSignature="otys1YqySxV3k0mzJ7vIiKbkICGMLStw/eF4beSON5mL7UiEYv99b3xfCh5VNh9ja/kvevO/hFtQ71NYV/iJBA=="/>
         </item>
     </channel>
 </rss>
