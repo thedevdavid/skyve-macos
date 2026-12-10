@@ -5,7 +5,8 @@ import Foundation
 ///
 /// It is a minimal ECMA-335 reader over the PE file's bytes: PE headers, the CLI header, the
 /// metadata root, and the `#~` table stream. Nothing is loaded or executed. Any file it cannot
-/// follow, such as a truncated or non-.NET file, gives `nil`.
+/// follow, such as a truncated or non-.NET file, gives `nil`. It also reads one embedded
+/// resource by name, for Cupertino's **Fix catalog**.
 struct AssemblyMetadata: Sendable, Equatable {
     var name: String
     var version: AssemblyVersion
@@ -23,9 +24,16 @@ struct AssemblyMetadata: Sendable, Equatable {
     }
 
     init?(_ data: Data) {
-        var reader = MetadataReader(bytes: data)
+        let reader = MetadataReader(bytes: data)
         guard let metadata = try? reader.read() else { return nil }
         self = metadata
+    }
+
+    /// The bytes of the resource named `name` that the DLL at `url` embeds, read the same way:
+    /// nothing is loaded. `nil` when the file can't be followed or has no such resource.
+    static func embeddedResource(named name: String, contentsOf url: URL) -> Data? {
+        guard let data = try? Data(contentsOf: url, options: .alwaysMapped) else { return nil }
+        return try? MetadataReader(bytes: data).embeddedResource(named: name)
     }
 }
 
@@ -88,11 +96,8 @@ private struct MetadataReader {
         view = ByteView(bytes: bytes)
     }
 
-    mutating func read() throws -> AssemblyMetadata {
-        let metadata = try metadataRoot()
-        let streams = try self.streams(at: metadata)
-        guard let tables = streams["#~"] ?? streams["#-"], let strings = streams["#Strings"] else { throw MetadataError() }
-        let layout = try TableLayout(view: view, stream: tables)
+    func read() throws -> AssemblyMetadata {
+        let (layout, strings) = try tables(at: try cliHeader())
 
         let assemblyRow = try layout.rowOffset(.assembly, row: 1)
         let version = AssemblyVersion(
@@ -124,15 +129,46 @@ private struct MetadataReader {
         return false
     }
 
+    /// The bytes of the `ManifestResource` row named `name` that this file holds itself (its
+    /// Implementation is 0): a 4-byte length and the data, at the row's offset into the CLI
+    /// header's resources.
+    func embeddedResource(named name: String) throws -> Data? {
+        let header = try cliHeader()
+        let (layout, strings) = try tables(at: header)
+        let rows = layout.rowCounts[Table.manifestResource.rawValue]
+        guard rows > 0 else { return nil }
+        for row in 1...rows {
+            guard try string(try layout.read(.manifestResource, row: row, column: 2), in: strings) == name,
+                try layout.read(.manifestResource, row: row, column: 3) == 0
+            else { continue }
+            let resources = try header.offset(ofRVA: Int(try view.u32(header.offset + 24)))
+            let resourcesSize = Int(try view.u32(header.offset + 28))
+            let relative = try layout.read(.manifestResource, row: row, column: 0)
+            let length = Int(try view.u32(resources + relative))
+            let start = resources + relative + 4
+            guard relative + 4 + length <= resourcesSize, start + length <= view.bytes.count else { throw MetadataError() }
+            return view.bytes.subdata(in: (view.bytes.startIndex + start)..<(view.bytes.startIndex + start + length))
+        }
+        return nil
+    }
+
     private func string(_ index: Int, in heap: Range<Int>) throws -> String {
         guard index < heap.count else { throw MetadataError() }
         return try view.cString(heap.lowerBound + index, limit: heap.upperBound)
     }
 
+    /// The `#~` table layout and the `#Strings` heap of the metadata the CLI header points to.
+    private func tables(at header: CLIHeader) throws -> (TableLayout, strings: Range<Int>) {
+        let root = try header.offset(ofRVA: Int(try view.u32(header.offset + 8)))
+        let streams = try self.streams(at: root)
+        guard let tables = streams["#~"] ?? streams["#-"], let strings = streams["#Strings"] else { throw MetadataError() }
+        return (try TableLayout(view: view, stream: tables), strings)
+    }
+
     // MARK: PE
 
-    /// The file offset of the metadata root, found through the PE headers and the CLI header.
-    private func metadataRoot() throws -> Int {
+    /// The CLI header, found through the PE headers, with the sections that map its RVAs.
+    private func cliHeader() throws -> CLIHeader {
         guard try view.u16(0) == 0x5A4D else { throw MetadataError() } // "MZ"
         let pe = Int(try view.u32(0x3C))
         guard try view.u32(pe) == 0x0000_4550 else { throw MetadataError() } // "PE\0\0"
@@ -152,25 +188,16 @@ private struct MetadataReader {
 
         let sections = try (0..<sectionCount).map { index in
             let header = optional + optionalSize + index * 40
-            return (
+            return CLIHeader.Section(
                 virtualAddress: Int(try view.u32(header + 12)),
                 virtualSize: Int(try view.u32(header + 8)),
                 rawSize: Int(try view.u32(header + 16)),
                 rawPointer: Int(try view.u32(header + 20))
             )
         }
-        func offset(ofRVA rva: Int) throws -> Int {
-            for section in sections {
-                let size = max(section.virtualSize, section.rawSize)
-                if rva >= section.virtualAddress, rva < section.virtualAddress + size {
-                    return rva - section.virtualAddress + section.rawPointer
-                }
-            }
-            throw MetadataError()
-        }
-
-        let cliHeader = try offset(ofRVA: Int(try view.u32(cliDirectory)))
-        return try offset(ofRVA: Int(try view.u32(cliHeader + 8)))
+        var header = CLIHeader(offset: 0, sections: sections)
+        header.offset = try header.offset(ofRVA: Int(try view.u32(cliDirectory)))
+        return header
     }
 
     /// The metadata streams by name, as byte ranges in the file.
@@ -191,6 +218,29 @@ private struct MetadataReader {
             header += 8 + ((name.utf8.count + 4) & ~3)
         }
         return streams
+    }
+}
+
+/// The CLI header's file offset, and the PE sections that turn its RVAs into file offsets.
+private struct CLIHeader {
+    struct Section {
+        var virtualAddress: Int
+        var virtualSize: Int
+        var rawSize: Int
+        var rawPointer: Int
+    }
+
+    var offset: Int
+    let sections: [Section]
+
+    func offset(ofRVA rva: Int) throws -> Int {
+        for section in sections {
+            let size = max(section.virtualSize, section.rawSize)
+            if rva >= section.virtualAddress, rva < section.virtualAddress + size {
+                return rva - section.virtualAddress + section.rawPointer
+            }
+        }
+        throw MetadataError()
     }
 }
 

@@ -32,3 +32,8 @@ SampleMapMod SampleMapMod $workshop/841000000/SampleMapMod.dll
 SampleTransferMod SampleTransferMod $workshop/2810000000/SampleTransferMod.dll
 LocalLights LocalLights0 GameData/Addons/Mods/LocalLights/LocalLights.dll
 LIST
+
+# Cupertino also embeds its fix catalog, a resource of our own synthetic fixes.
+"$mcs" -nologo -target:library -reference:"$out/ICities.dll" \
+    -resource:Cupertino.fixcatalog.json,Cupertino.fixcatalog.json -out:"$out/Cupertino.dll" Cupertino.cs
+cp "$out/Cupertino.dll" "$fixtures/GameData/Addons/Mods/Cupertino/Cupertino.dll"

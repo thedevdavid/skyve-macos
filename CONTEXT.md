@@ -146,6 +146,10 @@ _Avoid_: Cupertino mod, fixer
 `Cupertino/report.json` in the **Game data folder**: the fixes Cupertino applied or skipped in its last game session, with its launch checks. Its warnings are the checks that warned or failed; its mod advisories are the other checks about one mod (`advisory.…`).
 _Avoid_: handshake report, Cupertino log
 
+**Fix catalog**:
+What each of Cupertino's fixes and mod advisories is: its title, description, severity, evidence link and the Workshop mods it is about. Cupertino embeds it in `Cupertino.dll` as the resource `Cupertino.fixcatalog.json`; this app reads it from the installed DLL without loading it, and uses it only to describe the **Cupertino report**'s rows by id.
+_Avoid_: fix list, fix descriptions
+
 ### Coexistence
 
 **Single writer**:
