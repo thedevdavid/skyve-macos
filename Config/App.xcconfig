@@ -4,7 +4,7 @@
 // The version players see, and the build number Sparkle compares. Raise
 // CURRENT_PROJECT_VERSION for every release, or Sparkle won't offer the update.
 MARKETING_VERSION = 0.1.0
-CURRENT_PROJECT_VERSION = 5
+CURRENT_PROJECT_VERSION = 6
 
 // Sparkle's feed and the public half of the EdDSA key pair (see docs/RELEASING.md).
 // Both stay empty until the first release; the updater starts only in Release builds with both
