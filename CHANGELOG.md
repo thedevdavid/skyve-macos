@@ -2,6 +2,10 @@
 
 All notable changes to skyve-macos. Versions follow the app's version and build number.
 
+## 0.1.0 (6) – 2026-12-10
+
+- The Dashboard's notifications list mods you subscribe to or Steam updates while the app is open, as soon as Steam finishes downloading them, instead of only after a restart.
+
 ## 0.1.0 (5) – 2026-12-10
 
 - Cupertino shows each fix and mod advisory by its title, with the mods it is about, read from the installed Cupertino. Select a row for its description, severity, evidence link and a link to each mod.
