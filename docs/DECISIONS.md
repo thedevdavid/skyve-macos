@@ -14,8 +14,8 @@ A native macOS mod manager for Cities: Skylines 1 that replaces running Skyve un
 - **Platform:** macOS 27 and later, Apple Silicon only. Swift with strict concurrency, SwiftUI, and the latest SDK. No Electron, Tauri, web views or cross-platform layers.
 - **Dependencies:** Swift Testing for tests and Sparkle for updates. No other third-party packages: the app has its own `.cgs` and XML readers and uses FSEvents through CoreServices.
 - **Structure:** an Xcode app target for the SwiftUI interface, plus a local Swift package for the core: file formats, scanning, playsets, applying a playset, and Steam. The core is tested without the app, against fixture files.
-- **Distribution:** a Developer ID-signed, notarized app, distributed outside the Mac App Store with no sandbox. It signs under the personal team. A Developer ID Application certificate still has to be created before the first release; until then local builds use Apple Development.
-- **Repo:** private on GitHub for now (`thedevdavid/skyve-macos`). Fixtures are sanitised and anonymized, so it can be made public later.
+- **Distribution:** a Developer ID-signed, notarized app, distributed outside the Mac App Store with no sandbox, signed under the personal team (local builds use Apple Development).
+- **Repo:** public on GitHub (`thedevdavid/skyve-macos`); fixtures are sanitised and anonymised.
 
 ## Working alongside Skyve
 

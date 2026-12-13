@@ -4,7 +4,7 @@ These cost build cycles to find, so they're written down here, grouped by topic.
 
 ## Shell and the Bash tool
 
-- **`cd` persists between Bash calls.** Start each command with the absolute worktree path, or use `git -C` and `--package-path`.
+- **Use explicit paths.** Start each command with the absolute worktree path, or use `git -C` and `--package-path`, rather than assuming working directory state persists between shell calls.
 - **zsh, not bash.** The Bash tool runs zsh:
   - there is no `PIPESTATUS`, so `tools/check.sh | tail` hides the exit status. Run `tools/check.sh >/dev/null; echo $?` and read `.build/check.log`;
   - an unquoted `$files` isn't split into words. Use an array: `files=(a b); cmd "${files[@]}"`.
@@ -64,12 +64,11 @@ These cost build cycles to find, so they're written down here, grouped by topic.
 
 ## Git, worktrees and GitHub
 
-- **One state-changing git command per call.** Run each `stash`, `rebase`, `reset`, `checkout` and `add` in its own call, and never chain `git add && git rebase --continue` after a scripted fix. A failed fix then commits conflict markers, and the stash stack is shared by every worktree.
+- **Verify conflict fixes before `git rebase --continue`.** Inspect the diff rather than blindly chaining `git add && git rebase --continue` after a scripted fix, and remember the git stash stack is shared across worktrees.
 - **Don't `git checkout <file>` to undo an experiment** in a file with other uncommitted changes; it reverts them too.
 - **Build before continuing a rebase.** A rebase can merge cleanly and still not compile, for example when two slices add the same helper, or when one renames something the other's app code names. Run both `swift build --build-tests --package-path SkyveCore` and `tools/build-app.sh` before `git rebase --continue`.
 - **`gh pr merge --delete-branch` in a worktree** prints a local-delete failure after the merge has succeeded. Check `gh pr view --json state` instead of re-running it.
 - **`gh pr merge` can return a 504,** then "Merge already in progress" on a retry. The merge still finishes: wait, then check `gh pr view --json state`.
-- **Skills in started sessions.** `mattpocock-skills:implement` (blocked by `disable-model-invocation`) and `mattpocock-skills:retro` (reported as an unknown skill) can't be invoked by an agent. Read their `SKILL.md` by path and follow it.
 
 ## The game, Skyve and their files
 
